@@ -1,0 +1,1762 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduAI Studio — Học thông minh, Tạo nội dung dễ dàng</title>
+  <meta name="description" content="Bộ công cụ học tập và sáng tạo nội dung chạy trực tiếp trên trình duyệt: Tổng hợp Q&A, Tạo tài liệu PDF/Word/TXT, Text-to-Speech, Tạo Video từ ảnh + giọng nói và 15 công cụ học tập cục bộ." />
+  <link rel="stylesheet" href="./src/styles/main.css" />
+</head>
+<body class="min-h-screen flex flex-col selection:bg-sky-500 selection:text-white">
+
+  <!-- ====================================================================
+       TOP HEADER NAVIGATION BAR (Chuẩn ảnh tham khảo 4304.png)
+       ==================================================================== -->
+  <header class="top-header px-3 sm:px-6 py-2.5">
+    <div class="max-w-[1440px] mx-auto flex items-center justify-between gap-2">
+      <!-- Brand Logo & Slogan -->
+      <a href="#home" data-nav-target="home" class="flex items-center gap-3 group shrink-0">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 shrink-0 transition-transform group-hover:scale-105">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="bookGradLeft" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#6366f1"/>
+    </linearGradient>
+    <linearGradient id="bookGradRight" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#818cf8"/>
+      <stop offset="100%" stop-color="#c084fc"/>
+    </linearGradient>
+    <filter id="neonGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+  <rect x="4" y="4" width="56" height="56" rx="14" fill="#0b1530" stroke="url(#bookGradLeft)" stroke-width="1.5"/>
+  <!-- Glowing sparkles above book -->
+  <circle cx="24" cy="14" r="1.8" fill="#38bdf8" filter="url(#neonGlow)"/>
+  <circle cx="32" cy="11" r="2.2" fill="#a855f7" filter="url(#neonGlow)"/>
+  <circle cx="40" cy="14" r="1.8" fill="#ec4899" filter="url(#neonGlow)"/>
+  <!-- Open book pages -->
+  <path d="M32 22C26 18.5 17 18.5 12 20.5V44.5C17 42.5 26 42.5 32 46C38 42.5 47 42.5 52 44.5V20.5C47 18.5 38 18.5 32 22Z" fill="url(#bookGradLeft)" fill-opacity="0.22" stroke="url(#bookGradLeft)" stroke-width="2.2" stroke-linejoin="round" filter="url(#neonGlow)"/>
+  <path d="M32 22V46" stroke="#e0f2fe" stroke-width="2" stroke-linecap="round"/>
+  <path d="M17 26.5C21 25.5 26 26 29 28" stroke="#7dd3fc" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M17 32C21 31 26 31.5 29 33.5" stroke="#7dd3fc" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M47 26.5C43 25.5 38 26 35 28" stroke="#c4b5fd" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M47 32C43 31 38 31.5 35 33.5" stroke="#c4b5fd" stroke-width="1.6" stroke-linecap="round"/>
+  <!-- Bottom stand -->
+  <path d="M10 49C20 46 44 46 54 49" stroke="url(#bookGradRight)" stroke-width="2.2" stroke-linecap="round"/>
+</svg>
+        </div>
+        <div>
+          <div class="text-lg sm:text-xl font-extrabold tracking-tight leading-none">
+            <span class="text-white">EduAI</span> <span class="text-brand-studio">Studio</span>
+          </div>
+          <div class="hidden sm:block text-[11px] sm:text-xs text-slate-300 font-medium mt-0.5">
+            Học thông minh - Tạo nội dung dễ dàng
+          </div>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Pill Bar -->
+      <nav class="hidden lg:flex items-center nav-pill-bar" aria-label="Điều hướng chính">
+        <button type="button" class="nav-tab-btn active" data-nav-target="home">
+          <svg class="w-4 h-4 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          <span>Trang chủ</span>
+        </button>
+        <button type="button" class="nav-tab-btn" data-nav-target="qa">
+          <svg class="w-4 h-4 text-blue-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span>Q&amp;A</span>
+        </button>
+        <button type="button" class="nav-tab-btn" data-nav-target="docs">
+          <svg class="w-4 h-4 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          <span>Tạo File</span>
+        </button>
+        <button type="button" class="nav-tab-btn" data-nav-target="tts">
+          <svg class="w-4 h-4 text-purple-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg>
+          <span>Tạo Giọng nói</span>
+        </button>
+        <button type="button" class="nav-tab-btn" data-nav-target="video">
+          <svg class="w-4 h-4 text-rose-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="18" rx="3"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+          <span>Tạo Video</span>
+        </button>
+        <button type="button" class="nav-tab-btn" data-nav-target="tools">
+          <svg class="w-4 h-4 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+          <span>Công cụ khác</span>
+        </button>
+      </nav>
+
+      <!-- Right Actions: GitHub, Settings/Profile, Mobile Menu -->
+      <div class="flex items-center gap-2">
+        <button type="button" data-open-github-guide class="btn-secondary-dark px-3 py-1.5 text-xs sm:text-sm inline-flex items-center gap-2" title="Hướng dẫn triển khai GitHub Pages">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+          <span class="hidden sm:inline">GitHub</span>
+        </button>
+
+        <button type="button" data-open-settings class="w-9 h-9 rounded-xl bg-slate-900/90 border border-purple-400/50 flex items-center justify-center text-purple-300 hover:border-purple-300 hover:text-white transition shadow-lg" aria-label="Cài đặt và Sao lưu dữ liệu" title="Cài đặt & Sao lưu dữ liệu">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </button>
+
+        <button type="button" id="btn-mobile-menu" class="lg:hidden w-9 h-9 rounded-xl bg-slate-900/90 border border-sky-400/40 flex items-center justify-center text-sky-300" aria-label="Mở menu điều hướng">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-nav-drawer" class="hidden lg:hidden mt-2 pt-2 border-t border-slate-800 grid grid-cols-2 sm:grid-cols-3 gap-1.5">
+      <button type="button" class="nav-tab-btn active justify-center" data-nav-target="home">🏠 Trang chủ</button>
+      <button type="button" class="nav-tab-btn justify-center" data-nav-target="qa">💬 Q&amp;A</button>
+      <button type="button" class="nav-tab-btn justify-center" data-nav-target="docs">📄 Tạo File</button>
+      <button type="button" class="nav-tab-btn justify-center" data-nav-target="tts">🎙️ Tạo Giọng nói</button>
+      <button type="button" class="nav-tab-btn justify-center" data-nav-target="video">🎬 Tạo Video</button>
+      <button type="button" class="nav-tab-btn justify-center" data-nav-target="tools">🛠️ Công cụ khác</button>
+    </div>
+  </header>
+
+  <!-- ====================================================================
+       MAIN WORKSPACE CONTAINER
+       ==================================================================== -->
+  <main class="flex-1 max-w-[1440px] w-full mx-auto px-3 sm:px-5 py-4 space-y-5">
+
+    <!-- ==================================================================
+         VIEW 1: TRANG CHỦ (TÁI TẠO 100% BỐ CỤC ẢNH THAM KHẢO 4304.png)
+         ================================================================== -->
+    <section id="view-home" class="space-y-5">
+      <!-- Upper Grid: Left (Hero + Dashboard Preview) & Right (Tính năng nổi bật) -->
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-4 items-stretch">
+
+        <!-- Left 9 Columns: Hero Banner + Interactive Browser Dashboard Preview -->
+        <div class="xl:col-span-9 flex flex-col gap-4">
+
+          <!-- Hero Card -->
+          <div class="glass-card p-5 sm:p-7 relative overflow-hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+              <!-- Hero Left Text -->
+              <div class="lg:col-span-6 space-y-4 z-10">
+                <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight text-white">
+                  Tất cả trong một<br />
+                  Trợ lý <span class="text-neon-cyan">học tập</span> &amp; <span class="text-neon-pink">sáng tạo</span>
+                </h1>
+                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                  EduAI Studio giúp bạn tổng hợp kiến thức, tạo tài liệu, chuyển văn bản thành giọng nói, tạo video và nhiều công cụ hữu ích khác – hoàn toàn miễn phí, dễ sử dụng, và có thể dùng ngay trên GitHub Pages.
+                </p>
+
+                <!-- 5 Quick Feature Icon Pills -->
+                <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 pt-1">
+                  <button type="button" data-nav-target="qa" class="flex items-center gap-2 p-2 rounded-xl bg-slate-900/75 hover:bg-blue-950/70 border border-blue-500/30 text-left transition group">
+                    <span class="w-8 h-8 rounded-full bg-blue-600/30 border border-blue-400/50 flex items-center justify-center text-sky-300 shrink-0 group-hover:scale-110 transition"><svg class="w-4 h-4 text-sky-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
+                    <span class="text-[11px] leading-tight text-slate-200 font-medium">Tổng hợp<br /><strong class="text-sky-400">câu hỏi - đáp án</strong></span>
+                  </button>
+                  <button type="button" data-nav-target="docs" class="flex items-center gap-2 p-2 rounded-xl bg-slate-900/75 hover:bg-emerald-950/70 border border-emerald-500/30 text-left transition group">
+                    <span class="w-8 h-8 rounded-full bg-emerald-600/30 border border-emerald-400/50 flex items-center justify-center text-emerald-300 shrink-0 group-hover:scale-110 transition"><svg class="w-4 h-4 text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></span>
+                    <span class="text-[11px] leading-tight text-slate-200 font-medium">Tạo file<br /><span class="text-slate-400">(PDF, Word, TXT)</span></span>
+                  </button>
+                  <button type="button" data-nav-target="tts" class="flex items-center gap-2 p-2 rounded-xl bg-slate-900/75 hover:bg-purple-950/70 border border-purple-500/30 text-left transition group">
+                    <span class="w-8 h-8 rounded-full bg-purple-600/30 border border-purple-400/50 flex items-center justify-center text-purple-300 shrink-0 group-hover:scale-110 transition"><svg class="w-4 h-4 text-purple-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg></span>
+                    <span class="text-[11px] leading-tight text-slate-200 font-medium">Tạo giọng nói<br /><span class="text-slate-400">(TTS)</span></span>
+                  </button>
+                  <button type="button" data-nav-target="video" class="flex items-center gap-2 p-2 rounded-xl bg-slate-900/75 hover:bg-rose-950/70 border border-rose-500/30 text-left transition group">
+                    <span class="w-8 h-8 rounded-full bg-rose-600/30 border border-rose-400/50 flex items-center justify-center text-rose-300 shrink-0 group-hover:scale-110 transition"><svg class="w-4 h-4 text-rose-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="18" rx="3"/><polygon points="10 8 16 12 10 16 10 8"/></svg></span>
+                    <span class="text-[11px] leading-tight text-slate-200 font-medium">Tạo video<br /><span class="text-slate-400">(ảnh + giọng nói)</span></span>
+                  </button>
+                  <button type="button" data-nav-target="tools" class="col-span-2 sm:col-span-1 flex items-center gap-2 p-2 rounded-xl bg-slate-900/75 hover:bg-indigo-950/70 border border-indigo-500/30 text-left transition group">
+                    <span class="w-8 h-8 rounded-full bg-indigo-600/30 border border-indigo-400/50 flex items-center justify-center text-indigo-300 shrink-0 group-hover:scale-110 transition"><svg class="w-4 h-4 text-indigo-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span>
+                    <span class="text-[11px] leading-tight text-slate-200 font-medium">Nhiều công cụ<br /><span class="text-slate-400">hữu ích khác</span></span>
+                  </button>
+                </div>
+
+                <!-- CTA Button Row -->
+                <div class="flex flex-wrap items-center gap-4 pt-2">
+                  <button type="button" data-open-github-guide class="btn-neon-primary px-5 py-2.5 text-xs sm:text-sm inline-flex items-center gap-2.5">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                    <span>Xem trên GitHub</span>
+                    <span>→</span>
+                  </button>
+                  <button type="button" data-open-settings class="text-xs sm:text-sm text-slate-300 hover:text-sky-300 underline underline-offset-4 font-medium">
+                    Miễn phí &amp; Mã nguồn mở
+                  </button>
+                </div>
+              </div>
+
+              <!-- Hero Right 3D Laptop Illustration -->
+              <div class="lg:col-span-6 flex items-center justify-center">
+                <div class="w-full max-w-[540px]">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 430" fill="none">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.38"/>
+      <stop offset="55%" stop-color="#8b5cf6" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#060b19" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="screenBorder" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#6366f1"/>
+      <stop offset="100%" stop-color="#ec4899"/>
+    </linearGradient>
+    <linearGradient id="cardBlue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1e3a8a" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0.92"/>
+    </linearGradient>
+    <linearGradient id="cardPurple" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#581c87" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#1e1b4b" stop-opacity="0.92"/>
+    </linearGradient>
+    <linearGradient id="neonBeam" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#06b6d4"/>
+      <stop offset="50%" stop-color="#8b5cf6"/>
+      <stop offset="100%" stop-color="#ec4899"/>
+    </linearGradient>
+    <filter id="softGlow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+
+  <!-- Ambient Halo -->
+  <ellipse cx="340" cy="220" rx="280" ry="185" fill="url(#bgGlow)"/>
+
+  <!-- Tech Light Streaks -->
+  <path d="M30 330 Q 190 300 320 355 T 610 340" stroke="url(#neonBeam)" stroke-width="2" stroke-opacity="0.55"/>
+  <path d="M55 350 Q 220 320 350 375 T 620 360" stroke="#38bdf8" stroke-width="1.2" stroke-opacity="0.35"/>
+
+  <!-- Sparkle Stars -->
+  <path d="M555 28 L559 40 L571 44 L559 48 L555 60 L551 48 L539 44 L551 40 Z" fill="#fbbf24" filter="url(#softGlow)"/>
+  <circle cx="195" cy="65" r="3" fill="#38bdf8"/>
+  <circle cx="120" cy="145" r="2.5" fill="#a855f7"/>
+  <circle cx="590" cy="195" r="3" fill="#ec4899"/>
+
+  <!-- Isometric Laptop Base & Screen -->
+  <!-- Laptop Base -->
+  <polygon points="155,320 305,368 555,368 425,320" fill="#0f172a" stroke="url(#screenBorder)" stroke-width="2"/>
+  <polygon points="145,323 298,376 565,376 555,368 305,368 155,320" fill="#1e293b" stroke="#38bdf8" stroke-width="1"/>
+  <!-- Keyboard grid suggestion -->
+  <polygon points="195,328 310,358 495,358 395,328" fill="#1e3a8a" fill-opacity="0.45" stroke="#3b82f6" stroke-width="0.8"/>
+  <!--Glowing front lip-->
+  <line x1="298" y1="376" x2="565" y2="376" stroke="url(#neonBeam)" stroke-width="3.5" filter="url(#softGlow)"/>
+
+  <!-- Laptop Screen Frame -->
+  <g transform="skewX(-8) translate(45, 0)">
+    <rect x="230" y="100" width="275" height="215" rx="14" fill="#091024" stroke="url(#screenBorder)" stroke-width="2.5"/>
+    <rect x="240" y="112" width="255" height="190" rx="8" fill="#0d1836" stroke="#1e3a8a" stroke-width="1"/>
+    <!-- Top bar inside laptop screen -->
+    <circle cx="252" cy="122" r="3" fill="#ef4444"/>
+    <circle cx="262" cy="122" r="3" fill="#f59e0b"/>
+    <circle cx="272" cy="122" r="3" fill="#10b981"/>
+    <rect x="285" y="118" width="120" height="8" rx="4" fill="#1e293b"/>
+    <!-- Mock Content on Laptop Screen -->
+    <rect x="252" y="138" width="90" height="55" rx="6" fill="#172554" stroke="#3b82f6" stroke-width="1"/>
+    <rect x="260" y="148" width="55" height="6" rx="3" fill="#60a5fa"/>
+    <rect x="260" y="160" width="70" height="5" rx="2.5" fill="#38bdf8" fill-opacity="0.6"/>
+    <rect x="260" y="170" width="45" height="5" rx="2.5" fill="#38bdf8" fill-opacity="0.4"/>
+
+    <rect x="352" y="138" width="130" height="55" rx="6" fill="#1e1b4b" stroke="#8b5cf6" stroke-width="1"/>
+    <rect x="362" y="148" width="80" height="6" rx="3" fill="#c084fc"/>
+    <rect x="362" y="160" width="105" height="5" rx="2.5" fill="#a855f7" fill-opacity="0.6"/>
+    <rect x="362" y="172" width="90" height="8" rx="4" fill="#6366f1"/>
+
+    <!-- Video Preview widget inside laptop -->
+    <rect x="350" y="205" width="132" height="82" rx="8" fill="#2e1065" stroke="#a855f7" stroke-width="1.5"/>
+    <polygon points="408,234 408,258 428,246" fill="#e879f9"/>
+    <line x1="364" y1="274" x2="468" y2="274" stroke="#c084fc" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="405" cy="274" r="4.5" fill="#38bdf8"/>
+  </g>
+
+  <!-- Floating Holographic Card 1: Q&A Chat Bubble (Top Center-Left) -->
+  <g filter="url(#softGlow)">
+    <rect x="210" y="64" width="92" height="58" rx="14" fill="url(#cardBlue)" stroke="#38bdf8" stroke-width="1.8"/>
+    <circle cx="236" cy="93" r="13" fill="#2563eb"/>
+    <path d="M231 90 H241 M231 95 H238" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+    <rect x="256" y="83" width="34" height="6" rx="3" fill="#7dd3fc"/>
+    <rect x="256" y="95" width="24" height="6" rx="3" fill="#38bdf8" fill-opacity="0.6"/>
+  </g>
+
+  <!-- Floating Holographic Card 2: Audio Waveform TTS (Middle Left) -->
+  <g filter="url(#softGlow)">
+    <rect x="172" y="154" width="105" height="74" rx="16" fill="url(#cardBlue)" stroke="#60a5fa" stroke-width="2"/>
+    <line x1="194" y1="191" x2="194" y2="191" stroke="#93c5fd" stroke-width="4" stroke-linecap="round"/>
+    <line x1="206" y1="178" x2="206" y2="204" stroke="#60a5fa" stroke-width="4" stroke-linecap="round"/>
+    <line x1="218" y1="168" x2="218" y2="214" stroke="#38bdf8" stroke-width="4.5" stroke-linecap="round"/>
+    <line x1="230" y1="182" x2="230" y2="200" stroke="#818cf8" stroke-width="4" stroke-linecap="round"/>
+    <line x1="242" y1="173" x2="242" y2="209" stroke="#c084fc" stroke-width="4" stroke-linecap="round"/>
+    <line x1="254" y1="186" x2="254" y2="196" stroke="#f472b6" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <!-- Floating Holographic Card 3: Top Right Slogan Badge -->
+  <g>
+    <rect x="368" y="42" width="232" height="82" rx="16" fill="url(#cardPurple)" stroke="#a855f7" stroke-width="1.8"/>
+    <rect x="382" y="56" width="32" height="32" rx="9" fill="#7e22ce" stroke="#c084fc" stroke-width="1.2"/>
+    <path d="M398 63 L401 70 L408 72 L401 74 L398 81 L395 74 L388 72 L395 70 Z" fill="#f0abfc"/>
+    <text x="424" y="68" fill="#f8fafc" font-family="Inter, sans-serif" font-size="13.5" font-weight="700">Học tốt hơn</text>
+    <text x="424" y="87" fill="#e2e8f0" font-family="Inter, sans-serif" font-size="13" font-weight="600">Sáng tạo dễ hơn</text>
+    <text x="424" y="106" fill="#38bdf8" font-family="Inter, sans-serif" font-size="12.5" font-weight="700">Cùng EduAI Studio!</text>
+  </g>
+
+  <!-- Floating Holographic Card 4: AI Chip (Right) -->
+  <g filter="url(#softGlow)">
+    <rect x="492" y="168" width="66" height="58" rx="14" fill="url(#cardBlue)" stroke="#38bdf8" stroke-width="1.8"/>
+    <text x="510" y="205" fill="#7dd3fc" font-family="Inter, sans-serif" font-size="24" font-weight="800">AI</text>
+  </g>
+
+  <!-- Floating Holographic Card 5: Document Chip (Bottom Right) -->
+  <g filter="url(#softGlow)">
+    <rect x="515" y="246" width="68" height="62" rx="14" fill="url(#cardBlue)" stroke="#06b6d4" stroke-width="1.8"/>
+    <rect x="533" y="260" width="32" height="34" rx="5" fill="#0284c7" stroke="#7dd3fc" stroke-width="1.5"/>
+    <line x1="539" y1="270" x2="557" y2="270" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+    <line x1="539" y1="277" x2="557" y2="277" stroke="#bae6fd" stroke-width="2" stroke-linecap="round"/>
+    <line x1="539" y1="284" x2="550" y2="284" stroke="#bae6fd" stroke-width="2" stroke-linecap="round"/>
+  </g>
+</svg>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Browser Window Dashboard Preview (https://yourname.github.io/eduai-studio) -->
+          <div class="glass-card overflow-hidden border border-sky-400/35">
+            <!-- Browser Window Chrome Bar -->
+            <div class="bg-slate-950/90 px-3.5 py-2 border-b border-slate-800 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-500 inline-block"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block"></span>
+                <span class="text-slate-500 text-xs ml-2 hidden sm:inline">← → ↻</span>
+              </div>
+              <div class="flex-1 max-w-xl bg-slate-900/90 border border-slate-700/80 rounded-lg px-3 py-1 text-xs text-slate-300 flex items-center justify-between">
+                <span class="truncate">🔒 https://yourname.github.io/eduai-studio</span>
+                <button type="button" data-copy-text="https://yourname.github.io/eduai-studio" class="text-[11px] text-sky-400 hover:text-sky-300 ml-2 shrink-0">Sao chép</button>
+              </div>
+              <div class="flex items-center gap-2 text-slate-400 text-xs">
+                <button type="button" data-open-settings class="hover:text-white" title="Cài đặt">⚙️</button>
+              </div>
+            </div>
+
+            <!-- Browser Body: Left Mini-Sidebar + Main Dashboard Area -->
+            <div class="grid grid-cols-1 md:grid-cols-12 bg-slate-950/65">
+              <!-- Left Sidebar inside Dashboard Preview -->
+              <div class="md:col-span-3 border-b md:border-b-0 md:border-r border-slate-800/90 p-3 flex flex-col justify-between gap-4">
+                <div class="space-y-1">
+                  <div class="flex items-center gap-2 px-2 py-1.5 mb-2">
+                    <span class="text-sky-400 font-bold">📘 EduAI</span> <span class="text-indigo-400 font-bold">Studio</span>
+                  </div>
+                  <button type="button" data-nav-target="home" class="w-full text-left px-3 py-2 rounded-lg text-xs font-semibold bg-gradient-to-r from-blue-600/40 to-indigo-600/30 text-sky-300 border border-sky-400/40 flex items-center gap-2">
+                    <span><svg class="w-4 h-4 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span> <span>Trang chủ</span>
+                  </button>
+                  <button type="button" data-nav-target="qa" class="w-full text-left px-3 py-2 rounded-lg text-xs font-medium text-slate-300 hover:bg-slate-800/80 flex items-center gap-2">
+                    <span><svg class="w-4 h-4 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span> <span>Q&amp;A</span>
+                  </button>
+                  <button type="button" data-nav-target="docs" class="w-full text-left px-3 py-2 rounded-lg text-xs font-medium text-slate-300 hover:bg-slate-800/80 flex items-center gap-2">
+                    <span><svg class="w-4 h-4 text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></span> <span>Tạo File</span>
+                  </button>
+                  <button type="button" data-nav-target="tts" class="w-full text-left px-3 py-2 rounded-lg text-xs font-medium text-slate-300 hover:bg-slate-800/80 flex items-center gap-2">
+                    <span><svg class="w-4 h-4 text-purple-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg></span> <span>Tạo Giọng nói</span>
+                  </button>
+                  <button type="button" data-nav-target="video" class="w-full text-left px-3 py-2 rounded-lg text-xs font-medium text-slate-300 hover:bg-slate-800/80 flex items-center gap-2">
+                    <span><svg class="w-4 h-4 text-rose-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="18" rx="3"/><polygon points="10 8 16 12 10 16 10 8"/></svg></span> <span>Tạo Video</span>
+                  </button>
+                  <button type="button" data-nav-target="tools" class="w-full text-left px-3 py-2 rounded-lg text-xs font-medium text-slate-300 hover:bg-slate-800/80 flex items-center gap-2">
+                    <span><svg class="w-4 h-4 text-indigo-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span> <span>Công cụ khác</span>
+                  </button>
+                </div>
+
+                <!-- Bottom Info Box -->
+                <div class="p-2.5 rounded-xl bg-slate-900/90 border border-slate-800 text-[11px] text-slate-400 space-y-0.5">
+                  <div class="font-bold text-slate-200">Thông tin</div>
+                  <div>EduAI Studio v1.0.0</div>
+                  <div>Hỗ trợ bởi AI • Miễn phí</div>
+                  <div class="text-sky-400">Mã nguồn mở trên GitHub</div>
+                </div>
+              </div>
+
+              <!-- Right Main Dashboard Content -->
+              <div class="md:col-span-9 p-4 space-y-4">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <h2 class="text-base sm:text-lg font-bold text-white flex items-center gap-2">
+                      <span>👋</span>
+                      <span>Xin chào, <span id="dashboard-user-name">Long Hoàng</span>!</span>
+                    </h2>
+                    <p class="text-xs text-sky-400 font-medium">Chọn tính năng bạn muốn sử dụng:</p>
+                  </div>
+                  <button type="button" data-open-settings class="text-xs px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-slate-300 hover:text-white">
+                    Đổi tên / Sao lưu
+                  </button>
+                </div>
+
+                <!-- 4 Colored Feature Action Cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                  <div data-nav-target="qa" class="dash-card-blue rounded-xl p-3.5 glass-card-interactive flex flex-col justify-between">
+                    <div class="flex items-start gap-2.5">
+                      <div class="w-10 h-10 rounded-xl bg-blue-500/30 border border-blue-300/40 flex items-center justify-center text-lg shrink-0"><svg class="w-4 h-4 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+                      <div>
+                        <div class="font-bold text-white text-sm">Q&amp;A</div>
+                        <div class="text-xs text-blue-100/80 leading-snug mt-0.5">Tạo câu hỏi - đáp án thông minh</div>
+                      </div>
+                    </div>
+                    <div class="text-right text-sky-300 text-xs font-bold mt-2">→</div>
+                  </div>
+
+                  <div data-nav-target="docs" class="dash-card-green rounded-xl p-3.5 glass-card-interactive flex flex-col justify-between">
+                    <div class="flex items-start gap-2.5">
+                      <div class="w-10 h-10 rounded-xl bg-emerald-500/30 border border-emerald-300/40 flex items-center justify-center text-lg shrink-0"><svg class="w-4 h-4 text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+                      <div>
+                        <div class="font-bold text-white text-sm">Tạo File</div>
+                        <div class="text-xs text-emerald-100/80 leading-snug mt-0.5">Xuất PDF, Word, TXT</div>
+                      </div>
+                    </div>
+                    <div class="text-right text-emerald-300 text-xs font-bold mt-2">→</div>
+                  </div>
+
+                  <div data-nav-target="tts" class="dash-card-purple rounded-xl p-3.5 glass-card-interactive flex flex-col justify-between">
+                    <div class="flex items-start gap-2.5">
+                      <div class="w-10 h-10 rounded-xl bg-purple-500/30 border border-purple-300/40 flex items-center justify-center text-lg shrink-0"><svg class="w-4 h-4 text-purple-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg></div>
+                      <div>
+                        <div class="font-bold text-white text-sm">Tạo Giọng nói</div>
+                        <div class="text-xs text-purple-100/80 leading-snug mt-0.5">Chuyển văn bản thành giọng nói</div>
+                      </div>
+                    </div>
+                    <div class="text-right text-purple-300 text-xs font-bold mt-2">→</div>
+                  </div>
+
+                  <div data-nav-target="video" class="dash-card-red rounded-xl p-3.5 glass-card-interactive flex flex-col justify-between">
+                    <div class="flex items-start gap-2.5">
+                      <div class="w-10 h-10 rounded-xl bg-rose-500/30 border border-rose-300/40 flex items-center justify-center text-lg shrink-0"><svg class="w-4 h-4 text-rose-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="18" rx="3"/><polygon points="10 8 16 12 10 16 10 8"/></svg></div>
+                      <div>
+                        <div class="font-bold text-white text-sm">Tạo Video</div>
+                        <div class="text-xs text-rose-100/80 leading-snug mt-0.5">Từ ảnh + giọng nói</div>
+                      </div>
+                    </div>
+                    <div class="text-right text-rose-300 text-xs font-bold mt-2">→</div>
+                  </div>
+                </div>
+
+                <!-- Bottom Split: Hoạt động gần đây & Thống kê nhanh -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-3">
+                  <!-- Hoạt động gần đây -->
+                  <div class="lg:col-span-7 p-3.5 rounded-xl bg-slate-900/75 border border-slate-800 space-y-2">
+                    <div class="text-xs sm:text-sm font-bold text-white">Hoạt động gần đây</div>
+                    <div id="dashboard-recent-activities" class="space-y-1.5"></div>
+                  </div>
+
+                  <!-- Thống kê nhanh -->
+                  <div class="lg:col-span-5 p-3.5 rounded-xl bg-slate-900/75 border border-slate-800 space-y-2">
+                    <div class="text-xs sm:text-sm font-bold text-white">Thống kê nhanh</div>
+                    <div class="grid grid-cols-2 gap-2.5">
+                      <div data-nav-target="qa" class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 hover:border-sky-500/40 cursor-pointer flex items-center gap-2.5">
+                        <div class="w-8 h-8 rounded-lg bg-blue-500/20 text-sky-400 flex items-center justify-center font-bold"><svg class="w-4 h-4 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+                        <div>
+                          <div id="stat-count-qa" class="text-base font-extrabold text-sky-400 leading-none">5</div>
+                          <div class="text-[11px] text-slate-300 mt-0.5">Tạo Q&amp;A</div>
+                        </div>
+                      </div>
+
+                      <div data-nav-target="docs" class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 hover:border-emerald-500/40 cursor-pointer flex items-center gap-2.5">
+                        <div class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold"><svg class="w-4 h-4 text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+                        <div>
+                          <div id="stat-count-docs" class="text-base font-extrabold text-emerald-400 leading-none">3</div>
+                          <div class="text-[11px] text-slate-300 mt-0.5">Tạo File</div>
+                        </div>
+                      </div>
+
+                      <div data-nav-target="tts" class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 hover:border-purple-500/40 cursor-pointer flex items-center gap-2.5">
+                        <div class="w-8 h-8 rounded-lg bg-purple-500/20 text-purple-400 flex items-center justify-center font-bold"><svg class="w-4 h-4 text-purple-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg></div>
+                        <div>
+                          <div id="stat-count-tts" class="text-base font-extrabold text-purple-400 leading-none">2</div>
+                          <div class="text-[11px] text-slate-300 mt-0.5">Tạo Giọng nói</div>
+                        </div>
+                      </div>
+
+                      <div data-nav-target="video" class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 hover:border-rose-500/40 cursor-pointer flex items-center gap-2.5">
+                        <div class="w-8 h-8 rounded-lg bg-rose-500/20 text-rose-400 flex items-center justify-center font-bold"><svg class="w-4 h-4 text-rose-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="18" rx="3"/><polygon points="10 8 16 12 10 16 10 8"/></svg></div>
+                        <div>
+                          <div id="stat-count-video" class="text-base font-extrabold text-rose-400 leading-none">1</div>
+                          <div class="text-[11px] text-slate-300 mt-0.5">Tạo Video</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right 3 Columns: Tính năng nổi bật (Chuẩn ảnh tham khảo 4304.png) -->
+        <aside class="xl:col-span-3 glass-card p-4 sm:p-5 flex flex-col justify-between gap-3">
+          <h2 class="text-lg font-extrabold text-white tracking-tight">Tính năng nổi bật</h2>
+
+          <div class="space-y-3 flex-1 flex flex-col justify-between">
+            <!-- Card 1 -->
+            <div data-nav-target="qa" class="p-3.5 rounded-2xl bg-slate-900/80 border border-sky-400/35 glass-card-interactive flex items-start gap-3">
+              <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-sky-500 to-blue-700 flex items-center justify-center text-white shadow-lg shrink-0">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+              </div>
+              <div class="text-xs space-y-1">
+                <div class="font-bold text-white text-sm">Tổng hợp <span class="text-sky-400">câu hỏi - đáp án</span></div>
+                <ul class="text-slate-300 space-y-0.5">
+                  <li>• Tự động tạo từ khóa, chủ đề</li>
+                  <li>• Xuất file PDF/Word/TXT</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div data-nav-target="docs" class="p-3.5 rounded-2xl bg-slate-900/80 border border-emerald-400/35 glass-card-interactive flex items-start gap-3">
+              <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-700 flex items-center justify-center text-white shadow-lg shrink-0">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              </div>
+              <div class="text-xs space-y-1">
+                <div class="font-bold text-white text-sm">Tạo file tài liệu</div>
+                <ul class="text-slate-300 space-y-0.5">
+                  <li>• PDF, Word, TXT</li>
+                  <li>• Tùy chỉnh nội dung, bố cục</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div data-nav-target="tts" class="p-3.5 rounded-2xl bg-slate-900/80 border border-purple-400/35 glass-card-interactive flex items-start gap-3">
+              <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-purple-500 to-indigo-700 flex items-center justify-center text-white shadow-lg shrink-0">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
+              </div>
+              <div class="text-xs space-y-1">
+                <div class="font-bold text-white text-sm">Chuyển văn bản thành <span class="text-pink-400">giọng nói</span></div>
+                <ul class="text-slate-300 space-y-0.5">
+                  <li>• Nhiều giọng đọc (nam/nữ)</li>
+                  <li>• Xuất file MP3/WAV</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div data-nav-target="video" class="p-3.5 rounded-2xl bg-slate-900/80 border border-rose-400/35 glass-card-interactive flex items-start gap-3">
+              <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-rose-500 to-red-700 flex items-center justify-center text-white shadow-lg shrink-0">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="18" rx="3"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+              </div>
+              <div class="text-xs space-y-1">
+                <div class="font-bold text-white text-sm">Tạo video từ <span class="text-rose-400">ảnh + giọng nói</span></div>
+                <ul class="text-slate-300 space-y-0.5">
+                  <li>• Tạo video ngắn, thuyết trình</li>
+                  <li>• Tùy chỉnh thời lượng, hiệu ứng</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Card 5 -->
+            <div data-nav-target="tools" class="p-3.5 rounded-2xl bg-slate-900/80 border border-amber-400/35 glass-card-interactive flex items-start gap-3">
+              <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center text-white shadow-lg shrink-0">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+              </div>
+              <div class="text-xs space-y-1">
+                <div class="font-bold text-white text-sm">Các công cụ <span class="text-amber-400">hữu ích khác</span></div>
+                <ul class="text-slate-300 space-y-0.5">
+                  <li>• Tóm tắt văn bản</li>
+                  <li>• Flashcards, Trộn đề, Pomodoro...</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- ================================================================
+           BOTTOM ROW: 4 INTERACTIVE QUICK-STUDIO CARDS (1, 2, 3, 4)
+           Hoạt động thật 100% ngay tại Trang chủ & đồng bộ với từng Studio
+           ================================================================ -->
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
+
+        <!-- 1. Tạo câu hỏi - đáp án (Q&A) -->
+        <div class="glass-card p-4 flex flex-col justify-between space-y-3">
+          <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+            <div class="flex items-center gap-2">
+              <span class="w-6 h-6 rounded-md bg-blue-600/30 border border-sky-400/50 text-sky-300 text-xs font-extrabold flex items-center justify-center">1</span>
+              <h3 class="text-sm font-bold text-white">Tạo câu hỏi - đáp án (Q&amp;A)</h3>
+            </div>
+            <button type="button" data-nav-target="qa" class="text-[11px] text-sky-400 hover:underline">Mở rộng ↗</button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 flex-1">
+            <!-- Left form -->
+            <div class="sm:col-span-5 space-y-2.5">
+              <div class="text-xs font-semibold text-sky-300">Tạo câu hỏi - đáp án</div>
+              <div>
+                <label for="home-qa-topic" class="block text-[11px] text-slate-300 mb-1">Chủ đề</label>
+                <select id="home-qa-topic" class="input-dark text-xs py-1.5">
+                  <option value="Sinh học 9">Sinh học 9</option>
+                  <option value="Toán học 9">Toán học 9</option>
+                  <option value="Vật lý 9">Vật lý 9</option>
+                  <option value="Lịch sử & Địa lý">Lịch sử &amp; Địa lý</option>
+                  <option value="Tin học & AI">Tin học &amp; AI</option>
+                </select>
+              </div>
+              <div>
+                <label for="home-qa-count" class="block text-[11px] text-slate-300 mb-1">Số lượng câu hỏi</label>
+                <input id="home-qa-count" type="number" min="1" max="20" value="10" class="input-dark text-xs py-1.5" />
+              </div>
+              <button type="button" id="home-qa-generate-btn" class="w-full btn-neon-blue py-2 text-xs">
+                ⚡ Tạo ngay
+              </button>
+            </div>
+
+            <!-- Right results -->
+            <div class="sm:col-span-7 flex flex-col justify-between bg-slate-950/75 border border-slate-800/90 rounded-xl p-2.5">
+              <div>
+                <div class="text-xs font-semibold text-slate-300 mb-1.5">Kết quả</div>
+                <div id="home-qa-results-list" class="space-y-1.5 max-h-40 overflow-y-auto pr-1"></div>
+              </div>
+              <div class="grid grid-cols-3 gap-1.5 pt-2 mt-2 border-t border-slate-800">
+                <button type="button" id="home-qa-export-pdf" class="btn-secondary-dark py-1 text-[11px]">Xuất PDF</button>
+                <button type="button" id="home-qa-export-word" class="btn-secondary-dark py-1 text-[11px]">Xuất Word</button>
+                <button type="button" id="home-qa-export-txt" class="btn-secondary-dark py-1 text-[11px]">Xuất TXT</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Tạo file tài liệu -->
+        <div class="glass-card p-4 flex flex-col justify-between space-y-3">
+          <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+            <div class="flex items-center gap-2">
+              <span class="w-6 h-6 rounded-md bg-blue-600/30 border border-sky-400/50 text-sky-300 text-xs font-extrabold flex items-center justify-center">2</span>
+              <h3 class="text-sm font-bold text-white">Tạo file tài liệu</h3>
+            </div>
+            <button type="button" data-nav-target="docs" class="text-[11px] text-sky-400 hover:underline">Mở rộng ↗</button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 flex-1">
+            <div class="sm:col-span-6 space-y-2">
+              <div class="text-xs font-semibold text-sky-300">📄 Tạo tài liệu mới</div>
+              <div>
+                <label for="home-doc-title" class="block text-[11px] text-slate-300 mb-0.5">Tiêu đề</label>
+                <input id="home-doc-title" type="text" value="Đề cương ôn thi HSG Sinh học 9" class="input-dark text-xs py-1" />
+              </div>
+              <div>
+                <label for="home-doc-content" class="block text-[11px] text-slate-300 mb-0.5">Nội dung</label>
+                <textarea id="home-doc-content" rows="3" class="input-dark text-xs py-1">1. Khái quát về sinh học
+2. Cấu trúc tế bào
+3. Quang hợp ...</textarea>
+              </div>
+              <div>
+                <label for="home-doc-format" class="block text-[11px] text-slate-300 mb-0.5">Định dạng</label>
+                <select id="home-doc-format" class="input-dark text-xs py-1">
+                  <option value="PDF">PDF</option>
+                  <option value="DOCX">Word (.docx)</option>
+                  <option value="TXT">TXT</option>
+                  <option value="HTML">HTML</option>
+                </select>
+              </div>
+              <button type="button" id="home-doc-create-btn" class="w-full btn-neon-blue py-2 text-xs">
+                Tạo file
+              </button>
+            </div>
+
+            <!-- Live White Paper Preview matching 4304.png -->
+            <div class="sm:col-span-6 flex flex-col">
+              <div class="text-xs font-semibold text-slate-300 mb-1">Xem trước</div>
+              <div class="relative flex-1 bg-white text-slate-900 rounded-xl p-3 shadow-inner overflow-hidden min-h-[175px]">
+                <div id="home-doc-preview-title" class="text-[11px] font-bold text-center text-slate-900 border-b border-slate-300 pb-1 mb-1.5">
+                  Đề cương ôn thi HSG Sinh học 9
+                </div>
+                <div id="home-doc-preview-body" class="text-[10px] text-slate-700 whitespace-pre-wrap leading-snug max-h-[125px] overflow-y-auto">1. Khái quát về sinh học
+2. Cấu trúc tế bào
+3. Quang hợp ...</div>
+                <span class="absolute bottom-2 left-2 px-1.5 py-0.5 rounded bg-rose-600 text-white text-[9px] font-bold shadow">PDF / A4</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Chuyển văn bản thành giọng nói (TTS) -->
+        <div class="glass-card p-4 flex flex-col justify-between space-y-3">
+          <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+            <div class="flex items-center gap-2">
+              <span class="w-6 h-6 rounded-md bg-blue-600/30 border border-sky-400/50 text-sky-300 text-xs font-extrabold flex items-center justify-center">3</span>
+              <h3 class="text-sm font-bold text-white">Chuyển văn bản thành giọng nói (TTS)</h3>
+            </div>
+            <button type="button" data-nav-target="tts" class="text-[11px] text-sky-400 hover:underline">Mở rộng ↗</button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 flex-1">
+            <div class="sm:col-span-7 space-y-2 flex flex-col justify-between">
+              <div>
+                <label for="home-tts-text" class="block text-xs font-semibold text-slate-200 mb-1">Nhập văn bản</label>
+                <div class="relative">
+                  <textarea id="home-tts-text" rows="3" maxlength="500" class="input-dark text-xs pb-4">Chào các bạn! Đây là giọng nói AI từ EduAI Studio. Hãy cùng khám phá những tính năng tuyệt vời nhé!</textarea>
+                  <span id="home-tts-char-count" class="absolute bottom-1.5 right-2 text-[10px] text-slate-400">98/500</span>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label for="home-tts-voice" class="block text-[11px] text-slate-300 mb-0.5">Chọn giọng đọc</label>
+                  <select id="home-tts-voice" class="input-dark text-[11px] py-1"></select>
+                </div>
+                <div>
+                  <div class="flex justify-between text-[11px] text-slate-300 mb-0.5">
+                    <label for="home-tts-rate">Tốc độ</label>
+                    <span id="home-tts-rate-val" class="text-sky-400 font-bold">1.0</span>
+                  </div>
+                  <input id="home-tts-rate" type="range" min="0.5" max="2.0" step="0.1" value="1.0" class="w-full accent-purple-500" />
+                </div>
+              </div>
+
+              <button type="button" id="home-tts-speak-btn" class="w-full btn-neon-purple py-2 text-xs">
+                ⚡ Tạo giọng nói
+              </button>
+            </div>
+
+            <div class="sm:col-span-5 flex flex-col justify-between bg-slate-950/75 border border-slate-800/90 rounded-xl p-2.5 space-y-2">
+              <div class="space-y-1.5">
+                <div class="text-xs font-semibold text-slate-200">Nghe thử</div>
+                <div class="p-2 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-between gap-1.5">
+                  <button type="button" id="home-tts-play-toggle" class="w-6 h-6 rounded-full bg-purple-600 text-white text-xs flex items-center justify-center shrink-0" aria-label="Phát hoặc dừng giọng nói">▶</button>
+                  <span id="home-tts-time-label" class="text-[10px] text-slate-300">0:00 / 0:12</span>
+                  <span class="text-xs text-slate-400">🔊</span>
+                </div>
+              </div>
+
+              <div class="space-y-1">
+                <div class="text-[11px] text-slate-300">Âm lượng</div>
+                <input type="range" min="0" max="1" step="0.1" value="1" class="w-full accent-sky-400" aria-label="Âm lượng nghe thử" />
+              </div>
+
+              <div class="space-y-1.5">
+                <div class="text-xs font-semibold text-slate-200">Tải xuống</div>
+                <div class="grid grid-cols-2 gap-1.5">
+                  <button type="button" id="home-tts-download-mp3-info" class="btn-secondary-dark py-1.5 text-[11px]">⬇ Studio</button>
+                  <button type="button" id="home-tts-download-wav" class="btn-secondary-dark py-1.5 text-[11px]">⬇ WAV</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Tạo video từ ảnh + giọng nói -->
+        <div class="glass-card p-4 flex flex-col justify-between space-y-2.5">
+          <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+            <div class="flex items-center gap-2">
+              <span class="w-6 h-6 rounded-md bg-blue-600/30 border border-sky-400/50 text-sky-300 text-xs font-extrabold flex items-center justify-center">4</span>
+              <h3 class="text-sm font-bold text-white">Tạo video từ ảnh + giọng nói</h3>
+            </div>
+            <button type="button" data-nav-target="video" class="text-[11px] text-sky-400 hover:underline">Mở rộng ↗</button>
+          </div>
+
+          <div class="text-xs font-semibold text-slate-300">Tạo video mới</div>
+
+          <!-- Top 3 mini columns inside Card 4 -->
+          <div class="grid grid-cols-12 gap-2">
+            <div class="col-span-4 space-y-1">
+              <div class="text-[10px] text-slate-300">Ảnh / Video</div>
+              <canvas id="home-video-thumb-canvas" width="240" height="135" class="w-full h-14 object-cover rounded-lg border border-slate-700"></canvas>
+              <input id="home-video-img-input" type="file" accept="image/*" class="hidden" />
+              <button type="button" id="home-video-pick-img" class="w-full btn-secondary-dark py-1 text-[10px]">Chọn ảnh</button>
+            </div>
+
+            <div class="col-span-4 space-y-1">
+              <label for="home-video-subtitle" class="block text-[10px] text-slate-300">Văn bản / Giọng nói</label>
+              <textarea id="home-video-subtitle" rows="2" class="input-dark text-[10px] p-1.5">Đồng hành cùng bạn trên hành trình tri thức!</textarea>
+              <button type="button" id="home-video-tts-btn" class="w-full btn-secondary-dark py-1 text-[10px]">⚡ Tạo giọng nói</button>
+            </div>
+
+            <div class="col-span-4 space-y-1">
+              <div class="text-[10px] text-slate-300">Cài đặt</div>
+              <div class="flex items-center justify-between text-[10px] text-slate-400">
+                <label for="home-video-duration">Thời lượng (s)</label>
+                <input id="home-video-duration" type="number" min="2" max="30" value="10" class="w-11 bg-slate-900 border border-slate-700 rounded px-1 text-center text-white text-[10px]" />
+              </div>
+              <div>
+                <select id="home-video-transition" class="input-dark text-[10px] py-0.5 px-1" aria-label="Hiệu ứng chuyển cảnh">
+                  <option value="Fade">Fade</option>
+                  <option value="Slide">Slide</option>
+                  <option value="Zoom">Zoom</option>
+                </select>
+              </div>
+              <button type="button" id="home-video-create-btn" class="w-full btn-neon-purple py-1 text-[10px]">⚡ Tạo video</button>
+            </div>
+          </div>
+
+          <!-- Bottom Preview & Download inside Card 4 -->
+          <div class="grid grid-cols-12 gap-2 pt-1 items-end">
+            <div class="col-span-8">
+              <div class="text-[10px] text-slate-300 mb-1">Xem trước</div>
+              <div class="relative rounded-lg overflow-hidden border border-slate-700 bg-slate-950">
+                <canvas id="home-video-canvas" width="480" height="270" class="w-full h-24 object-cover"></canvas>
+                <div class="absolute bottom-1 inset-x-1.5 flex items-center justify-between bg-slate-950/80 px-2 py-0.5 rounded text-[10px]">
+                  <button type="button" id="home-video-play-btn" class="text-white font-bold hover:text-sky-400">▶ Phát</button>
+                  <span id="home-video-time-label" class="text-slate-300">0:00 / 0:10</span>
+                </div>
+              </div>
+            </div>
+            <div class="col-span-4 space-y-1">
+              <div class="text-[10px] text-slate-300">Tải xuống</div>
+              <button type="button" id="home-video-export-btn" class="w-full btn-secondary-dark py-2 text-xs font-semibold">
+                ⬇ Video
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         VIEW 2: CHỨC NĂNG A — KHO CÂU HỎI & ĐÁP ÁN ĐẦY ĐỦ (Q&A STUDIO)
+         ================================================================== -->
+    <section id="view-qa" class="hidden space-y-5">
+      <div class="glass-card p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4">
+          <div>
+            <h2 class="text-xl font-extrabold text-white flex items-center gap-2">
+              <span><svg class="w-4 h-4 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span> <span>Kho Câu Hỏi &amp; Đáp Án Thông Minh (Q&amp;A Studio)</span>
+            </h2>
+            <p class="text-xs text-slate-300 mt-0.5">
+              Quản lý câu hỏi theo môn học/chủ đề, trích xuất câu hỏi tự động từ văn bản cục bộ, làm bài trắc nghiệm chấm điểm và xuất đa định dạng.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="qa-btn-open-add" class="btn-neon-blue px-3.5 py-2 text-xs">+ Thêm câu hỏi thủ công</button>
+            <button type="button" id="qa-btn-import-file" class="btn-secondary-dark px-3 py-2 text-xs">📥 Nhập TXT / JSON / CSV</button>
+            <input id="qa-file-input" type="file" accept=".txt,.json,.csv" class="hidden" />
+            <button type="button" id="qa-btn-random-review" class="btn-secondary-dark px-3 py-2 text-xs">🎲 Ôn tập ngẫu nhiên</button>
+            <button type="button" id="qa-btn-start-quiz" class="btn-neon-purple px-3.5 py-2 text-xs">🎯 Làm bài Trắc nghiệm</button>
+          </div>
+        </div>
+
+        <!-- Statistics & Filter Bar -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800">
+            <div class="text-xs text-slate-400">Tổng số câu hỏi</div>
+            <div id="qa-stat-total" class="text-xl font-extrabold text-sky-400">0</div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800">
+            <div class="text-xs text-slate-400">Đã học thuộc</div>
+            <div id="qa-stat-learned" class="text-xl font-extrabold text-emerald-400">0</div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800">
+            <div class="text-xs text-slate-400">Đánh dấu Câu khó</div>
+            <div id="qa-stat-hard" class="text-xl font-extrabold text-rose-400">0</div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800">
+            <div class="text-xs text-slate-400">Câu hỏi Yêu thích</div>
+            <div id="qa-stat-fav" class="text-xl font-extrabold text-amber-400">0</div>
+          </div>
+        </div>
+
+        <!-- Search, Filters & Export Bar -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+          <div class="md:col-span-4">
+            <input id="qa-search-input" type="search" placeholder="Tìm kiếm câu hỏi, đáp án, chủ đề..." class="input-dark text-xs" aria-label="Tìm kiếm câu hỏi" />
+          </div>
+          <div class="md:col-span-2">
+            <select id="qa-filter-topic" class="input-dark text-xs" aria-label="Lọc theo chủ đề"></select>
+          </div>
+          <div class="md:col-span-2">
+            <select id="qa-filter-difficulty" class="input-dark text-xs" aria-label="Lọc theo độ khó">
+              <option value="all">Mọi độ khó</option>
+              <option value="easy">Dễ</option>
+              <option value="medium">Trung bình</option>
+              <option value="hard">Khó</option>
+            </select>
+          </div>
+          <div class="md:col-span-2">
+            <select id="qa-filter-status" class="input-dark text-xs" aria-label="Lọc theo trạng thái">
+              <option value="all">Mọi trạng thái</option>
+              <option value="learned">✓ Đã học</option>
+              <option value="unlearned">Chưa học</option>
+              <option value="hard">⚑ Câu khó</option>
+              <option value="favorite">★ Yêu thích</option>
+            </select>
+          </div>
+          <div class="md:col-span-2">
+            <button type="button" id="qa-toggle-all-answers" class="w-full btn-secondary-dark py-2 text-xs">👁️ Ẩn/Hiện Đáp án</button>
+          </div>
+        </div>
+
+        <!-- Export Toolbar -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-800/80">
+          <span class="text-xs text-slate-400 font-medium">Xuất danh sách câu hỏi đang lọc:</span>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="qa-export-txt-btn" class="btn-secondary-dark px-3 py-1.5 text-xs">⬇ Xuất TXT</button>
+            <button type="button" id="qa-export-json-btn" class="btn-secondary-dark px-3 py-1.5 text-xs">⬇ Xuất JSON</button>
+            <button type="button" id="qa-export-csv-btn" class="btn-secondary-dark px-3 py-1.5 text-xs">⬇ Xuất CSV</button>
+            <button type="button" id="qa-export-html-btn" class="btn-secondary-dark px-3 py-1.5 text-xs">⬇ Xuất HTML</button>
+            <button type="button" id="qa-export-docx-btn" class="btn-secondary-dark px-3 py-1.5 text-xs">⬇ Xuất Word (.docx)</button>
+            <button type="button" id="qa-export-pdf-btn" class="btn-neon-blue px-3 py-1.5 text-xs">🖨️ In / Xuất PDF</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Quiz Runner Panel (Hidden until started) -->
+      <div id="qa-quiz-runner-panel" class="hidden glass-card p-5 border-2 border-purple-500/50 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+          <div>
+            <h3 class="text-lg font-extrabold text-purple-300">🎯 Chế độ Kiểm tra Trắc nghiệm &amp; Chấm điểm</h3>
+            <p class="text-xs text-slate-300">Chọn đáp án đúng cho từng câu hỏi bên dưới rồi nhấn "Nộp bài &amp; Chấm điểm".</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="px-3 py-1 rounded-lg bg-slate-900 border border-purple-400/40 text-sm font-mono text-purple-200">⏱ <span id="qa-quiz-timer">00:00</span></span>
+            <button type="button" id="qa-quiz-submit-btn" class="btn-neon-purple px-4 py-2 text-xs">✓ Nộp bài &amp; Chấm điểm</button>
+            <button type="button" id="qa-quiz-close-btn" class="btn-secondary-dark px-3 py-2 text-xs">Đóng</button>
+          </div>
+        </div>
+        <div id="qa-quiz-score-banner" class="hidden p-4 rounded-xl bg-emerald-950/80 border border-emerald-400/60"></div>
+        <div id="qa-quiz-questions-container" class="space-y-3"></div>
+      </div>
+
+      <!-- Main Q&A Grid: Left (Questions List) & Right (Local Text Extractor + Score History) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-7 space-y-3" id="qa-studio-questions-list"></div>
+
+        <div class="lg:col-span-5 space-y-4">
+          <!-- Rule-based Question Generator from User Text -->
+          <div class="glass-card p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-bold text-sky-300">✨ Tạo câu hỏi từ Văn bản người dùng (Chạy cục bộ)</h3>
+              <button type="button" id="qa-btn-paste-clipboard" class="text-xs text-sky-400 hover:underline">📋 Dán Clipboard</button>
+            </div>
+            <p class="text-xs text-slate-300">
+              Dán bài học, định nghĩa hoặc văn bản có cấu trúc (<code class="text-sky-300">Câu 1: ... Đáp án: ...</code>). Hệ thống bóc tách câu hỏi dựa trên văn bản bạn cung cấp, không tự bịa kiến thức.
+            </p>
+            <div class="grid grid-cols-2 gap-2">
+              <input id="qa-extract-subject" type="text" value="Sinh học" placeholder="Môn học..." class="input-dark text-xs" aria-label="Môn học trích xuất" />
+              <input id="qa-extract-topic" type="text" value="Sinh học 9" placeholder="Chủ đề..." class="input-dark text-xs" aria-label="Chủ đề trích xuất" />
+            </div>
+            <textarea id="qa-extract-source-text" rows="5" class="input-dark text-xs" placeholder="Ví dụ: Quá trình quang hợp diễn ra ở trong lục lạp của tế bào thực vật. Đơn vị cơ bản của sự sống là tế bào. Protein có vai trò cấu tạo, xúc tác và bảo vệ cơ thể."></textarea>
+            <button type="button" id="qa-btn-extract-local" class="w-full btn-neon-blue py-2 text-xs">
+              🔍 Phân tích &amp; Trích xuất Câu hỏi (Chỉnh sửa trước khi lưu)
+            </button>
+
+            <div id="qa-extracted-preview-box" class="hidden space-y-2 pt-2 border-t border-slate-800">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-emerald-300">Xem trước &amp; Chỉnh sửa câu hỏi trích xuất:</span>
+                <button type="button" id="qa-btn-save-extracted" class="btn-neon-primary px-3 py-1 text-xs">💾 Lưu tất cả vào Kho</button>
+              </div>
+              <div id="qa-extracted-preview-list" class="space-y-2 max-h-60 overflow-y-auto"></div>
+            </div>
+          </div>
+
+          <!-- Quiz Score History -->
+          <div class="glass-card p-4 space-y-2.5">
+            <h3 class="text-sm font-bold text-white">📊 Lịch sử Điểm Kiểm tra Trắc nghiệm</h3>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-slate-800 text-[11px] text-slate-400">
+                    <th class="py-1.5 px-2">Chủ đề</th>
+                    <th class="py-1.5 px-2">Điểm số</th>
+                    <th class="py-1.5 px-2">Thời gian</th>
+                    <th class="py-1.5 px-2">Ngày làm</th>
+                  </tr>
+                </thead>
+                <tbody id="qa-quiz-history-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         VIEW 3: CHỨC NĂNG B — TRÌNH SOẠN THẢO & TẠO TÀI LIỆU (DOCUMENT STUDIO)
+         ================================================================== -->
+    <section id="view-docs" class="hidden space-y-5">
+      <div class="glass-card p-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4 mb-4">
+          <div>
+            <h2 class="text-xl font-extrabold text-white flex items-center gap-2">
+              <span><svg class="w-4 h-4 text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></span> <span>Trình Soạn Thảo &amp; Xuất Tài Liệu (Document Studio)</span>
+            </h2>
+            <p class="text-xs text-slate-300 mt-0.5">
+              Soạn thảo đề cương, phiếu ôn tập, tài liệu hỏi đáp với khung xem trước A4 trực tiếp. Xuất chuẩn TXT, Markdown, HTML, Microsoft Word (.docx) và PDF.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="doc-autosave-status" class="text-[11px] text-emerald-400 mr-2">Đã bật tự động lưu nháp</span>
+            <button type="button" id="doc-btn-new" class="btn-secondary-dark px-3 py-1.5 text-xs">+ Tài liệu mới</button>
+            <button type="button" id="doc-btn-restore-draft" class="btn-secondary-dark px-3 py-1.5 text-xs">↺ Khôi phục nháp</button>
+            <button type="button" id="doc-btn-import-file" class="btn-secondary-dark px-3 py-1.5 text-xs">📥 Nhập TXT/MD</button>
+            <input id="doc-file-input" type="file" accept=".txt,.md,.html" class="hidden" />
+            <button type="button" id="doc-btn-save" class="btn-neon-blue px-4 py-1.5 text-xs">💾 Lưu tài liệu</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- Left 3 cols: Saved Docs & Quick Generators -->
+          <div class="lg:col-span-3 space-y-4">
+            <div class="p-3.5 rounded-xl bg-slate-900/75 border border-slate-800 space-y-2">
+              <div class="text-xs font-bold text-sky-300">⚡ Tạo nhanh từ Kho Q&amp;A</div>
+              <button type="button" id="doc-btn-gen-outline" class="w-full btn-secondary-dark py-2 text-xs text-left px-3">📑 Tạo Đề cương ôn tập</button>
+              <button type="button" id="doc-btn-gen-worksheet" class="w-full btn-secondary-dark py-2 text-xs text-left px-3">📝 Tạo Phiếu bài tập (ẩn đáp án)</button>
+              <button type="button" id="doc-btn-gen-qasheet" class="w-full btn-secondary-dark py-2 text-xs text-left px-3">✅ Tạo Tài liệu Hỏi - Đáp chi tiết</button>
+              <button type="button" id="doc-btn-insert-table" class="w-full btn-secondary-dark py-2 text-xs text-left px-3">📊 Chèn bảng so sánh mẫu</button>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-slate-900/75 border border-slate-800 space-y-2">
+              <div class="text-xs font-bold text-white">📚 Tài liệu đã lưu</div>
+              <div id="doc-saved-list" class="space-y-1.5 max-h-72 overflow-y-auto"></div>
+            </div>
+          </div>
+
+          <!-- Center 5 cols: Document Editor -->
+          <div class="lg:col-span-5 space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label for="doc-studio-title" class="block text-xs text-slate-300 mb-1">Tiêu đề tài liệu</label>
+                <input id="doc-studio-title" type="text" class="input-dark text-xs font-semibold" />
+              </div>
+              <div>
+                <label for="doc-studio-subject" class="block text-xs text-slate-300 mb-1">Môn học / Chủ đề</label>
+                <input id="doc-studio-subject" type="text" class="input-dark text-xs" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2.5">
+              <div>
+                <label for="doc-studio-template" class="block text-xs text-slate-300 mb-1">Mẫu trình bày</label>
+                <select id="doc-studio-template" class="input-dark text-xs">
+                  <option value="academic">Học thuật Chuẩn A4</option>
+                  <option value="modern">Đề cương Hiện đại</option>
+                  <option value="worksheet">Phiếu Bài tập</option>
+                  <option value="minimal">Tối giản</option>
+                </select>
+              </div>
+              <div>
+                <label for="doc-studio-fontsize" class="block text-xs text-slate-300 mb-1">Cỡ chữ (px)</label>
+                <input id="doc-studio-fontsize" type="number" min="12" max="22" value="15" class="input-dark text-xs" />
+              </div>
+              <div>
+                <label for="doc-studio-lineheight" class="block text-xs text-slate-300 mb-1">Giãn dòng</label>
+                <select id="doc-studio-lineheight" class="input-dark text-xs">
+                  <option value="1.4">1.4 (Gọn)</option>
+                  <option value="1.6" selected>1.6 (Chuẩn)</option>
+                  <option value="1.8">1.8 (Thoáng)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold text-sky-300">Các mục &amp; Tiêu đề phụ</span>
+                <button type="button" id="doc-btn-add-section" class="text-xs text-sky-400 hover:underline">+ Thêm mục</button>
+              </div>
+              <div id="doc-sections-editor-list" class="space-y-2 max-h-56 overflow-y-auto pr-1"></div>
+            </div>
+
+            <div>
+              <label for="doc-studio-content" class="block text-xs font-semibold text-slate-200 mb-1">Nội dung chính / Danh sách / Câu hỏi</label>
+              <textarea id="doc-studio-content" rows="7" class="input-dark text-xs font-mono"></textarea>
+            </div>
+
+            <div>
+              <label for="doc-studio-notes" class="block text-xs font-semibold text-slate-200 mb-1">Ghi chú đóng khung cuối tài liệu</label>
+              <textarea id="doc-studio-notes" rows="2" class="input-dark text-xs"></textarea>
+            </div>
+          </div>
+
+          <!-- Right 4 cols: Live A4 Preview & Export Actions -->
+          <div class="lg:col-span-4 flex flex-col justify-between space-y-3">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-bold text-white">👁️ Xem trước trang A4 thời gian thực</span>
+                <button type="button" id="doc-btn-copy" class="text-xs text-sky-400 hover:underline">📋 Sao chép nội dung</button>
+              </div>
+              <div id="doc-a4-live-preview" class="a4-paper-preview h-[420px]"></div>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800 space-y-2">
+              <div class="text-xs font-bold text-white">Tải xuống &amp; Xuất bản Tài liệu (Nội dung thật 100%)</div>
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                <button type="button" id="doc-export-txt" class="btn-secondary-dark py-2 text-xs">⬇ Tải TXT</button>
+                <button type="button" id="doc-export-md" class="btn-secondary-dark py-2 text-xs">⬇ Tải Markdown</button>
+                <button type="button" id="doc-export-html" class="btn-secondary-dark py-2 text-xs">⬇ Tải HTML5</button>
+                <button type="button" id="doc-export-docx" class="btn-neon-blue py-2 text-xs font-semibold">⬇ Xuất Word (.docx)</button>
+                <button type="button" id="doc-export-pdf" class="col-span-2 sm:col-span-2 btn-neon-purple py-2 text-xs font-semibold">🖨️ Xuất / In PDF Chuẩn A4</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         VIEW 4: CHỨC NĂNG C — CHUYỂN VĂN BẢN THÀNH GIỌNG NÓI (TTS STUDIO)
+         ================================================================== -->
+    <section id="view-tts" class="hidden space-y-5">
+      <div class="glass-card p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4">
+          <div>
+            <h2 class="text-xl font-extrabold text-white flex items-center gap-2">
+              <span><svg class="w-4 h-4 text-purple-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg></span> <span>Chuyển Văn Bản Thành Giọng Nói (Text-to-Speech Studio)</span>
+            </h2>
+            <p class="text-xs text-slate-300 mt-0.5">
+              Đọc văn bản trực tiếp bằng giọng hệ thống (ưu tiên Tiếng Việt vi-VN), tự động chia đoạn văn bản dài, thu âm bài giảng và xuất file WAV.
+            </p>
+          </div>
+          <span id="tts-browser-support-badge" class="text-xs px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
+            Đang kiểm tra giọng đọc trình duyệt...
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- Left 7 cols: Text Input & Sentence Chunks -->
+          <div class="lg:col-span-7 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label for="tts-main-input" class="text-xs font-bold text-white">Văn bản cần đọc</label>
+              <div class="flex items-center gap-2">
+                <button type="button" id="tts-btn-paste" class="btn-secondary-dark px-2.5 py-1 text-xs">📋 Dán nhanh</button>
+                <button type="button" id="tts-btn-sample" class="btn-secondary-dark px-2.5 py-1 text-xs">✨ Văn bản mẫu Tiếng Việt</button>
+                <button type="button" id="tts-btn-download-txt" class="btn-secondary-dark px-2.5 py-1 text-xs">⬇ Tải nguồn (.txt)</button>
+              </div>
+            </div>
+
+            <textarea id="tts-main-input" rows="6" class="input-dark text-sm" placeholder="Nhập hoặc dán văn bản tiếng Việt cần chuyển thành giọng nói..."></textarea>
+
+            <div class="flex items-center justify-between text-xs text-slate-400">
+              <span id="tts-char-counter">98 ký tự • 20 từ • 2 đoạn câu</span>
+              <span id="tts-live-status" class="text-purple-300 font-semibold">Sẵn sàng phát</span>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800 space-y-2">
+              <div class="text-xs font-bold text-purple-300">Danh sách câu đã chia đoạn tự động (Nhấn vào từng câu để nghe riêng):</div>
+              <div id="tts-chunks-list" class="space-y-1.5 max-h-56 overflow-y-auto"></div>
+            </div>
+          </div>
+
+          <!-- Right 5 cols: Voice Controls & Transparent Audio Export -->
+          <div class="lg:col-span-5 space-y-4">
+            <div class="p-4 rounded-xl bg-slate-900/85 border border-purple-500/35 space-y-3">
+              <div class="text-sm font-bold text-white">🎛️ Cấu hình Giọng đọc &amp; Điều khiển Phát</div>
+
+              <div>
+                <label for="tts-voice-select" class="block text-xs text-slate-300 mb-1">Chọn giọng đọc từ trình duyệt (Ưu tiên Tiếng Việt)</label>
+                <select id="tts-voice-select" class="input-dark text-xs"></select>
+              </div>
+
+              <div class="grid grid-cols-3 gap-3">
+                <div>
+                  <div class="flex justify-between text-xs text-slate-300 mb-1">
+                    <label for="tts-rate-slider">Tốc độ</label>
+                    <span id="tts-rate-label" class="text-sky-400 font-bold">1.0x</span>
+                  </div>
+                  <input id="tts-rate-slider" type="range" min="0.5" max="2.0" step="0.1" value="1.0" class="w-full accent-purple-500" />
+                </div>
+                <div>
+                  <div class="flex justify-between text-xs text-slate-300 mb-1">
+                    <label for="tts-pitch-slider">Cao độ</label>
+                    <span id="tts-pitch-label" class="text-sky-400 font-bold">1.0</span>
+                  </div>
+                  <input id="tts-pitch-slider" type="range" min="0.5" max="1.5" step="0.1" value="1.0" class="w-full accent-purple-500" />
+                </div>
+                <div>
+                  <div class="flex justify-between text-xs text-slate-300 mb-1">
+                    <label for="tts-volume-slider">Âm lượng</label>
+                    <span id="tts-volume-label" class="text-sky-400 font-bold">100%</span>
+                  </div>
+                  <input id="tts-volume-slider" type="range" min="0" max="1" step="0.1" value="1.0" class="w-full accent-purple-500" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 pt-1">
+                <button type="button" id="tts-btn-preview-voice" class="btn-secondary-dark py-2 text-xs">🎧 Nghe thử</button>
+                <button type="button" id="tts-btn-play" class="btn-neon-purple py-2 text-xs">▶ Phát</button>
+                <button type="button" id="tts-btn-pause" class="btn-secondary-dark py-2 text-xs">⏸ Tạm dừng</button>
+                <button type="button" id="tts-btn-resume" class="btn-secondary-dark py-2 text-xs">⏯ Tiếp tục</button>
+                <button type="button" id="tts-btn-stop" class="btn-secondary-dark py-2 text-xs text-rose-300">⏹ Dừng</button>
+              </div>
+            </div>
+
+            <!-- Transparent Audio File Export Panel -->
+            <div class="p-4 rounded-xl bg-slate-900/85 border border-sky-500/35 space-y-3">
+              <div class="text-sm font-bold text-sky-300">💾 Xuất File Âm Thanh (.WAV / .MP3)</div>
+              <p class="text-[11px] text-slate-300 leading-relaxed">
+                <strong>Lưu ý kỹ thuật minh bạch:</strong> <code class="text-sky-300">Web Speech API</code> phát trực tiếp qua bộ tổng hợp của hệ điều hành nhưng không trả luồng file nhị phân. Để tải file âm thanh về thiết bị, bạn hãy chọn 1 trong 3 phương thức thực tế dưới đây:
+              </p>
+
+              <div class="space-y-2">
+                <button type="button" id="tts-btn-export-wav" class="w-full btn-neon-blue py-2 text-xs">
+                  ⬇ 1. Tải file WAV Nhịp âm thanh tổng hợp (PCM 16-bit 22kHz - Miễn phí)
+                </button>
+                <button type="button" id="tts-btn-record-mic" class="w-full btn-secondary-dark py-2 text-xs">
+                  🎙️ 2. Thu âm Thuyết trình từ Micro -&gt; Xuất file WAV chuẩn
+                </button>
+              </div>
+
+              <div class="pt-2 border-t border-slate-800 space-y-2">
+                <div class="text-xs font-semibold text-slate-200">3. Kết nối API TTS Đám mây Cá nhân (Tùy chọn):</div>
+                <p class="text-[11px] text-amber-300/90">
+                  ⚠️ Cảnh báo quyền riêng tư &amp; chi phí: Văn bản chỉ được gửi tới Endpoint khi bạn tự nhập khóa và nhấn nút gọi API bên dưới.
+                </p>
+                <input id="tts-custom-endpoint" type="url" placeholder="Endpoint (VD: https://api.openai.com/v1/audio/speech)" class="input-dark text-xs" aria-label="Custom TTS Endpoint" />
+                <input id="tts-custom-apikey" type="password" placeholder="API Key cá nhân (Không lưu lên máy chủ)" class="input-dark text-xs" aria-label="Custom TTS API Key" />
+                <button type="button" id="tts-btn-call-custom-api" class="w-full btn-secondary-dark py-1.5 text-xs">
+                  ☁️ Gọi API &amp; Tải file MP3
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         VIEW 5: CHỨC NĂNG D — TRÌNH TẠO VIDEO HỌC TẬP (VIDEO STUDIO)
+         ================================================================== -->
+    <section id="view-video" class="hidden space-y-5">
+      <div class="glass-card p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4">
+          <div>
+            <h2 class="text-xl font-extrabold text-white flex items-center gap-2">
+              <span><svg class="w-4 h-4 text-rose-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="18" rx="3"/><polygon points="10 8 16 12 10 16 10 8"/></svg></span> <span>Trình Tạo Video Học Tập Từ Văn Bản, Ảnh &amp; Âm Thanh</span>
+            </h2>
+            <p class="text-xs text-slate-300 mt-0.5">
+              Thiết kế nhiều slide bài giảng 16:9, chèn ảnh minh họa, phụ đề, hiệu ứng chuyển cảnh và kết xuất video thực tế qua HTML5 Canvas + MediaRecorder.
+            </p>
+          </div>
+          <span id="video-codec-support-badge" class="text-xs px-3 py-1 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/40">
+            Đang kiểm tra MediaRecorder...
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- Left 3 cols: Slide List Manager -->
+          <div class="lg:col-span-3 space-y-3">
+            <div>
+              <label for="video-project-title" class="block text-xs text-slate-300 mb-1">Tiêu đề dự án Video</label>
+              <input id="video-project-title" type="text" class="input-dark text-xs font-semibold" />
+            </div>
+
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-white">Danh sách Slide</span>
+              <button type="button" id="video-btn-add-slide" class="btn-neon-blue px-2.5 py-1 text-xs">+ Thêm Slide</button>
+            </div>
+
+            <div id="video-slides-list" class="space-y-2 max-h-[380px] overflow-y-auto pr-1"></div>
+          </div>
+
+          <!-- Center 4 cols: Slide Inspector -->
+          <div class="lg:col-span-4 p-4 rounded-xl bg-slate-900/80 border border-slate-800 space-y-3">
+            <div class="text-sm font-bold text-sky-300">🎨 Tùy chỉnh Slide đang chọn</div>
+
+            <div>
+              <label for="video-slide-title" class="block text-xs text-slate-300 mb-1">Tiêu đề trên Slide</label>
+              <input id="video-slide-title" type="text" class="input-dark text-xs font-semibold" />
+            </div>
+
+            <div>
+              <label for="video-slide-body" class="block text-xs text-slate-300 mb-1">Nội dung thuyết trình chính</label>
+              <textarea id="video-slide-body" rows="2" class="input-dark text-xs"></textarea>
+            </div>
+
+            <div>
+              <label for="video-slide-subtitle" class="block text-xs text-slate-300 mb-1">Phụ đề hiển thị cuối khung hình (Subtitles)</label>
+              <textarea id="video-slide-subtitle" rows="2" class="input-dark text-xs"></textarea>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2">
+              <div>
+                <label for="video-slide-duration" class="block text-[11px] text-slate-300 mb-1">Thời lượng (giây)</label>
+                <input id="video-slide-duration" type="number" min="2" max="30" value="5" class="input-dark text-xs" />
+              </div>
+              <div>
+                <label for="video-slide-transition" class="block text-[11px] text-slate-300 mb-1">Chuyển cảnh</label>
+                <select id="video-slide-transition" class="input-dark text-xs">
+                  <option value="Fade">Fade (Mờ dần)</option>
+                  <option value="Slide">Slide (Trượt ngang)</option>
+                  <option value="Zoom">Zoom (Phóng nhẹ)</option>
+                  <option value="None">Không hiệu ứng</option>
+                </select>
+              </div>
+              <div>
+                <label for="video-slide-fontsize" class="block text-[11px] text-slate-300 mb-1">Cỡ chữ tiêu đề</label>
+                <input id="video-slide-fontsize" type="number" min="22" max="54" value="34" class="input-dark text-xs" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2">
+              <div>
+                <label for="video-slide-bgtheme" class="block text-[11px] text-slate-300 mb-1">Phong cách nền</label>
+                <select id="video-slide-bgtheme" class="input-dark text-xs">
+                  <option value="sunset">Hoàng hôn núi</option>
+                  <option value="ocean">Đại dương</option>
+                  <option value="cyber">Cyber Neon</option>
+                  <option value="solid">Màu đơn sắc</option>
+                </select>
+              </div>
+              <div>
+                <label for="video-slide-bgcolor" class="block text-[11px] text-slate-300 mb-1">Màu nền</label>
+                <input id="video-slide-bgcolor" type="color" value="#1e1b4b" class="w-full h-9 rounded bg-slate-900 border border-slate-700 cursor-pointer" />
+              </div>
+              <div>
+                <label for="video-slide-textcolor" class="block text-[11px] text-slate-300 mb-1">Màu chữ</label>
+                <input id="video-slide-textcolor" type="color" value="#ffffff" class="w-full h-9 rounded bg-slate-900 border border-slate-700 cursor-pointer" />
+              </div>
+            </div>
+
+            <div class="pt-2 border-t border-slate-800 space-y-2">
+              <div class="text-xs font-semibold text-slate-200">Hình ảnh minh họa &amp; Âm thanh nền</div>
+              <div class="flex flex-wrap gap-2">
+                <input id="video-slide-img-input" type="file" accept="image/*" class="hidden" />
+                <button type="button" id="video-btn-upload-img" class="btn-secondary-dark px-3 py-1.5 text-xs">🖼️ Tải ảnh lên Slide</button>
+                <button type="button" id="video-btn-clear-img" class="btn-secondary-dark px-3 py-1.5 text-xs text-rose-300">Xóa ảnh</button>
+                <input id="video-bgm-input" type="file" accept="audio/*" class="hidden" />
+                <button type="button" id="video-btn-upload-bgm" class="btn-secondary-dark px-3 py-1.5 text-xs">🎵 Chọn file nhạc nền</button>
+              </div>
+              <div id="video-bgm-filename" class="text-[11px] text-slate-400">Đang dùng nhạc nền Ambient Học tập tổng hợp bằng Web Audio API.</div>
+
+              <label class="flex items-center gap-2 text-xs text-slate-300 cursor-pointer">
+                <input id="video-chk-ambient-bgm" type="checkbox" checked class="rounded accent-sky-500" />
+                <span>Ghép nhạc nền Ambient Học tập (Web Audio API) khi xuất video</span>
+              </label>
+              <label class="flex items-center gap-2 text-xs text-slate-300 cursor-pointer">
+                <input id="video-chk-tts-preview" type="checkbox" class="rounded accent-purple-500" />
+                <span>Đọc phụ đề bằng giọng nói TTS khi phát Xem trước</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Right 5 cols: HD 1280x720 Canvas Preview & Video Exporter -->
+          <div class="lg:col-span-5 space-y-3">
+            <div class="p-3 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-white">Khung kết xuất HD 16:9 (1280×720)</span>
+                <span id="video-preview-time-label" class="text-xs font-mono text-sky-400">0.0s / 10.0s</span>
+              </div>
+              <canvas id="video-main-canvas" width="1280" height="720" class="w-full aspect-video rounded-lg border border-slate-800 bg-slate-900"></canvas>
+
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                <div class="flex items-center gap-2">
+                  <button type="button" id="video-btn-play-preview" class="btn-neon-blue px-3.5 py-1.5 text-xs">▶ Xem trước</button>
+                  <button type="button" id="video-btn-pause-preview" class="btn-secondary-dark px-3 py-1.5 text-xs">⏸ Tạm dừng</button>
+                  <button type="button" id="video-btn-stop-preview" class="btn-secondary-dark px-3 py-1.5 text-xs">⏹ Dừng</button>
+                </div>
+                <button type="button" id="video-btn-export" class="btn-neon-purple px-4 py-1.5 text-xs font-bold">
+                  🎬 Xuất Video Thực Tế (WebM/MP4)
+                </button>
+              </div>
+            </div>
+
+            <!-- Export Progress Bar -->
+            <div id="video-export-progress-box" class="hidden p-4 rounded-xl bg-slate-900 border border-purple-500/50 space-y-2">
+              <div class="flex items-center justify-between">
+                <span id="video-export-progress-text" class="text-xs font-semibold text-purple-200">Đang kết xuất video...</span>
+                <button type="button" id="video-btn-cancel-export" class="text-xs text-rose-400 hover:underline">Hủy thao tác</button>
+              </div>
+              <div class="w-full h-2.5 rounded-full bg-slate-800 overflow-hidden">
+                <div id="video-export-progress-bar" class="h-full bg-gradient-to-r from-sky-400 via-purple-500 to-pink-500 w-0 transition-all"></div>
+              </div>
+            </div>
+
+            <div id="video-export-download-box" class="hidden p-3.5 rounded-xl bg-emerald-950/70 border border-emerald-400/50 flex items-center justify-between">
+              <span class="text-xs text-emerald-200 font-medium">✓ Video đã được xuất thành công!</span>
+              <a id="video-export-download-link" href="#download-video" class="btn-neon-blue px-3 py-1.5 text-xs">⬇ Tải Video</a>
+            </div>
+
+            <div class="p-3 rounded-xl bg-slate-900/60 border border-slate-800 text-[11px] text-slate-400 leading-relaxed">
+              💡 <strong>Ghi chú kỹ thuật về ghép giọng nói &amp; định dạng:</strong> Video được ghi trực tiếp từ <code class="text-sky-300">HTML5 Canvas</code> kết hợp luồng âm thanh <code class="text-sky-300">Web Audio API</code> ra định dạng <code class="text-sky-300">WebM</code> (hoặc <code class="text-sky-300">MP4</code> trên trình duyệt hỗ trợ native MP4). Do chuẩn bảo mật trình duyệt không cho phép thu ngầm âm thanh từ <code class="text-sky-300">window.speechSynthesis</code> mà không bật quyền chia sẻ âm thanh màn hình, hệ thống nhúng sẵn phụ đề đồng bộ trên từng slide và ghép nhạc nền Ambient Học tập trực tiếp vào file video xuất ra.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         VIEW 6: CHỨC NĂNG E — 15 CÔNG CỤ HỌC TẬP & SÁNG TẠO KHÁC (TOOLS)
+         ================================================================== -->
+    <section id="view-tools" class="hidden space-y-5">
+      <div class="glass-card p-5 space-y-2">
+        <h2 class="text-xl font-extrabold text-white flex items-center gap-2">
+          <span><svg class="w-4 h-4 text-indigo-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span> <span>Bộ 15 Công Cụ Hỗ Trợ Học Tập &amp; Quản Lý Dữ Liệu Cục Bộ</span>
+        </h2>
+        <p class="text-xs text-slate-300">
+          Tất cả các công cụ dưới đây vận hành bằng thuật toán thống kê &amp; quy tắc xử lý văn bản cục bộ ngay trên trình duyệt (100% miễn phí, bảo mật, hoạt động ngoại tuyến sau khi tải trang).
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Tool Group 1: Tóm tắt văn bản (Extractive TF-IDF) & Từ khóa -->
+        <div class="lg:col-span-6 glass-card p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-sky-300">1. Tóm tắt văn bản theo quy tắc thống kê từ khóa (Cục bộ)</h3>
+            <span class="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-400">Thuật toán TF-IDF câu</span>
+          </div>
+          <textarea id="tool-sum-input" rows="4" class="input-dark text-xs" placeholder="Dán văn bản dài cần tóm tắt...">Tế bào là đơn vị cấu trúc và chức năng cơ bản của mọi cơ thể sống. Trong tế bào thực vật, lục lạp là bào quan đảm nhận chức năng quang hợp, chuyển hóa năng lượng ánh sáng mặt trời thành năng lượng hóa học trong các hợp chất hữu cơ. Bên cạnh đó, ti thể đóng vai trò là trạm năng lượng của tế bào thông qua quá trình hô hấp tế bào tạo ra phân tử ATP. Nhờ sự phối hợp nhịp nhàng giữa các bào quan, cơ thể sinh vật có thể sinh trưởng, phát triển và thích nghi với môi trường sống.</textarea>
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 text-xs text-slate-300">
+              <label for="tool-sum-count">Số câu tóm tắt:</label>
+              <input id="tool-sum-count" type="number" min="1" max="10" value="2" class="w-16 input-dark text-xs py-1" />
+            </div>
+            <button type="button" id="tool-btn-summarize" class="btn-neon-blue px-4 py-1.5 text-xs">⚡ Tóm tắt &amp; Trích từ khóa</button>
+          </div>
+          <textarea id="tool-sum-output" rows="3" readonly class="input-dark text-xs bg-slate-950/90" placeholder="Kết quả tóm tắt sẽ hiển thị tại đây..."></textarea>
+          <div id="tool-sum-keywords" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <!-- Tool Group 2: Chia văn bản thành các phần & Trích xuất tiêu đề/danh sách -->
+        <div class="lg:col-span-6 glass-card p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-emerald-300">2. Chia văn bản thành các phần &amp; Trích xuất tiêu đề</h3>
+            <span class="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-400">Text Chunker &amp; Parser</span>
+          </div>
+          <textarea id="tool-chunk-input" rows="4" class="input-dark text-xs" placeholder="Nhập văn bản có tiêu đề hoặc đoạn dài...">Chương 1: Khái quát về Tế bào
+- Tế bào nhân sơ có kích thước nhỏ, chưa có màng nhân.
+- Tế bào nhân thực có nhân hoàn chỉnh và hệ thống nội màng.
+
+Chương 2: Quá trình Quang hợp
+- Pha sáng diễn ra tại màng thylakoid của lục lạp.
+- Pha tối (chu trình Calvin) diễn ra tại chất nền stroma.</textarea>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <select id="tool-chunk-mode" class="input-dark text-xs py-1 w-36" aria-label="Chế độ chia văn bản">
+                <option value="words">Chia theo số từ</option>
+                <option value="chars">Chia theo số ký tự</option>
+                <option value="paragraphs">Chia theo đoạn</option>
+              </select>
+              <input id="tool-chunk-limit" type="number" min="10" max="500" value="25" class="w-20 input-dark text-xs py-1" aria-label="Giới hạn mỗi phần" />
+            </div>
+            <button type="button" id="tool-btn-chunk" class="btn-neon-blue px-4 py-1.5 text-xs">✂️ Chia phần &amp; Trích xuất</button>
+          </div>
+          <textarea id="tool-chunk-output" rows="4" readonly class="input-dark text-xs bg-slate-950/90" placeholder="Kết quả chia phần và trích xuất tiêu đề..."></textarea>
+        </div>
+
+        <!-- Tool Group 3: Flashcards 3D tương tác -->
+        <div class="lg:col-span-6 glass-card p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-purple-300">3. Thẻ ghi nhớ Flashcards 3D (Đồng bộ từ Kho Q&amp;A)</h3>
+            <span id="flashcard-counter" class="text-xs text-slate-400">Thẻ 1 / 5</span>
+          </div>
+          <div id="flashcard-3d-box" class="flashcard-perspective cursor-pointer select-none">
+            <div id="flashcard-3d-inner" class="flashcard-inner">
+              <div class="flashcard-face bg-gradient-to-br from-blue-950 via-slate-900 to-indigo-950 border border-sky-400/50 text-center">
+                <span class="text-[11px] uppercase tracking-wider text-sky-400 font-bold mb-2">Mặt trước — Câu hỏi (Nhấn để lật thẻ)</span>
+                <div id="flashcard-front-text" class="text-base sm:text-lg font-bold text-white"></div>
+              </div>
+              <div class="flashcard-face flashcard-back bg-gradient-to-br from-emerald-950 via-slate-900 to-teal-950 border border-emerald-400/50 text-center">
+                <span class="text-[11px] uppercase tracking-wider text-emerald-400 font-bold mb-2">Mặt sau — Đáp án chính xác</span>
+                <div id="flashcard-back-text" class="text-sm sm:text-base font-semibold text-emerald-200"></div>
+              </div>
+            </div>
+          </div>
+          <div class="flex items-center justify-between pt-1">
+            <button type="button" id="flashcard-prev-btn" class="btn-secondary-dark px-4 py-1.5 text-xs">← Câu trước</button>
+            <span class="text-xs text-slate-400">Nhấn vào thẻ để lật 3D</span>
+            <button type="button" id="flashcard-next-btn" class="btn-secondary-dark px-4 py-1.5 text-xs">Câu tiếp →</button>
+          </div>
+        </div>
+
+        <!-- Tool Group 4: Trộn câu hỏi & Tạo bộ đề kiểm tra đa mã đề -->
+        <div class="lg:col-span-6 glass-card p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-rose-300">4. Trộn câu hỏi &amp; Tạo đề kiểm tra (Mã đề 101, 102...)</h3>
+            <div class="flex items-center gap-2">
+              <label for="tool-exam-codes-count" class="text-xs text-slate-300">Số mã đề:</label>
+              <select id="tool-exam-codes-count" class="input-dark text-xs py-1 w-16">
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+              </select>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" id="tool-btn-shuffle-exam" class="btn-neon-purple px-4 py-1.5 text-xs">🔀 Trộn câu hỏi &amp; Tạo mã đề</button>
+            <button type="button" id="tool-btn-download-exam" class="btn-secondary-dark px-3 py-1.5 text-xs">⬇ Tải đề thi (.txt)</button>
+          </div>
+          <textarea id="tool-exam-output" rows="6" readonly class="input-dark text-xs font-mono bg-slate-950/90" placeholder="Nhấn 'Trộn câu hỏi & Tạo mã đề' để sinh các mã đề 101, 102 kèm đáp án chấm thi..."></textarea>
+        </div>
+
+        <!-- Tool Group 5: Đồng hồ Pomodoro & Bộ đếm thời gian học -->
+        <div class="lg:col-span-4 glass-card p-4 flex flex-col justify-between space-y-3 text-center">
+          <div class="text-sm font-bold text-amber-300">5. Đồng hồ Pomodoro &amp; Đếm giờ học</div>
+          <div class="flex justify-center gap-2">
+            <button type="button" data-pomo-mode="work" class="btn-secondary-dark px-2.5 py-1 text-xs">Học 25p</button>
+            <button type="button" data-pomo-mode="short" class="btn-secondary-dark px-2.5 py-1 text-xs">Nghỉ ngắn 5p</button>
+            <button type="button" data-pomo-mode="long" class="btn-secondary-dark px-2.5 py-1 text-xs">Nghỉ dài 15p</button>
+          </div>
+          <div id="pomo-clock-display" class="text-4xl sm:text-5xl font-extrabold font-mono text-sky-300 tracking-wider py-2">25:00</div>
+          <div id="pomo-sessions-count" class="text-xs text-slate-400">Số phiên hoàn thành hôm nay: 0</div>
+          <div class="flex justify-center gap-2">
+            <button type="button" id="pomo-btn-start" class="btn-neon-blue px-5 py-2 text-xs">▶ Bắt đầu</button>
+            <button type="button" id="pomo-btn-reset" class="btn-secondary-dark px-4 py-2 text-xs">↺ Đặt lại</button>
+          </div>
+        </div>
+
+        <!-- Tool Group 6: Ghi chú nhanh (Quick Notes) -->
+        <div class="lg:col-span-4 glass-card p-4 space-y-2.5">
+          <div class="text-sm font-bold text-sky-300">6. Ghi chú học tập nhanh</div>
+          <input id="tool-note-title" type="text" placeholder="Tiêu đề ghi chú..." class="input-dark text-xs" aria-label="Tiêu đề ghi chú" />
+          <div class="flex gap-2">
+            <input id="tool-note-content" type="text" placeholder="Nội dung công thức / lưu ý..." class="input-dark text-xs" aria-label="Nội dung ghi chú" />
+            <button type="button" id="tool-note-add-btn" class="btn-neon-blue px-3 py-1.5 text-xs shrink-0">+ Lưu</button>
+          </div>
+          <div id="tool-notes-list" class="space-y-2 max-h-44 overflow-y-auto pr-1"></div>
+        </div>
+
+        <!-- Tool Group 7: Quản lý công việc học tập (Study Todo) -->
+        <div class="lg:col-span-4 glass-card p-4 space-y-2.5">
+          <div class="text-sm font-bold text-emerald-300">7. Quản lý công việc học tập</div>
+          <input id="tool-task-title" type="text" placeholder="Nhập mục tiêu / bài tập cần hoàn thành..." class="input-dark text-xs" aria-label="Tên công việc học tập" />
+          <div class="grid grid-cols-3 gap-2">
+            <input id="tool-task-date" type="date" value="2026-10-30" class="input-dark text-xs py-1" aria-label="Hạn hoàn thành" />
+            <select id="tool-task-priority" class="input-dark text-xs py-1" aria-label="Mức độ ưu tiên">
+              <option value="high">Ưu tiên Cao</option>
+              <option value="medium" selected>Trung bình</option>
+              <option value="low">Thấp</option>
+            </select>
+            <button type="button" id="tool-task-add-btn" class="btn-neon-blue py-1 text-xs">+ Thêm việc</button>
+          </div>
+          <div id="tool-tasks-list" class="space-y-1.5 max-h-44 overflow-y-auto pr-1"></div>
+        </div>
+
+        <!-- Tool Group 8: Đếm từ/ký tự & Chuyển đổi Văn bản -> Markdown -->
+        <div class="lg:col-span-7 glass-card p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-sm font-bold text-white">8. Đếm từ, Ký tự &amp; Chuyển đổi Văn bản thành Markdown</h3>
+            <div class="flex gap-2">
+              <button type="button" id="tool-btn-to-markdown" class="btn-neon-blue px-3 py-1 text-xs">⚡ Chuyển sang Markdown</button>
+              <button type="button" id="tool-btn-copy-markdown" class="btn-secondary-dark px-3 py-1 text-xs">📋 Sao chép</button>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <textarea id="tool-md-input" rows="4" class="input-dark text-xs" placeholder="Nhập văn bản để đếm từ và chuyển sang Markdown...">Chương 1: Tổng quan Sinh học Tế bào
+1. Khái niệm tế bào
+- Đơn vị cấu trúc của sự sống
+- Có khả năng tự nhân đôi
+Câu 1: Quang hợp diễn ra ở đâu?
+Đáp án: Tại lục lạp.</textarea>
+            <textarea id="tool-md-output" rows="4" readonly class="input-dark text-xs font-mono bg-slate-950/90" placeholder="Kết quả Markdown chuẩn..."></textarea>
+          </div>
+          <div id="tool-md-stats" class="text-xs text-sky-300 font-medium">
+            Nhập văn bản để xem thống kê chi tiết số từ, ký tự và thời gian đọc.
+          </div>
+        </div>
+
+        <!-- Tool Group 9: Sao lưu & Phục hồi dữ liệu JSON -->
+        <div class="lg:col-span-5 glass-card p-4 space-y-3">
+          <h3 class="text-sm font-bold text-amber-300">9. Sao lưu &amp; Phục hồi Dữ liệu Toàn diện (JSON Backup)</h3>
+          <p class="text-xs text-slate-300">
+            Dữ liệu của bạn được lưu cục bộ trên trình duyệt qua <code class="text-sky-300">IndexedDB</code>. Khi đổi máy tính hoặc trình duyệt, hãy xuất file JSON sao lưu để khôi phục 100% dữ liệu.
+          </p>
+          <div class="flex items-center gap-2">
+            <label for="backup-restore-mode" class="text-xs text-slate-300">Chế độ khi nhập:</label>
+            <select id="backup-restore-mode" class="input-dark text-xs py-1 flex-1">
+              <option value="merge">Gộp thêm vào dữ liệu hiện có (An toàn)</option>
+              <option value="replace">Thay thế toàn bộ bằng bản sao lưu</option>
+            </select>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" data-action-export-backup class="btn-neon-blue py-2 text-xs">⬇ Xuất Bản Sao Lưu (.JSON)</button>
+            <button type="button" data-action-import-backup class="btn-secondary-dark py-2 text-xs">📤 Nhập File Sao Lưu</button>
+          </div>
+          <button type="button" id="btn-reset-factory-db" class="w-full btn-secondary-dark py-1.5 text-xs text-rose-300 border-rose-500/30">
+            ↺ Khôi phục dữ liệu mẫu mặc định ban đầu
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ====================================================================
+       FOOTER BAR (Tái tạo chuẩn mực thanh hướng dẫn GitHub ở cuối ảnh 4304.png)
+       ==================================================================== -->
+  <footer class="mt-6 border-t border-sky-500/25 bg-slate-950/90 px-3 sm:px-6 py-4">
+    <div class="max-w-[1440px] mx-auto flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
+      <!-- Left GitHub Open Source Info -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-slate-900 border border-slate-700 flex items-center justify-center text-white shrink-0">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+        </div>
+        <div>
+          <div class="text-sm font-bold text-white">Mã nguồn mở trên GitHub</div>
+          <div class="text-xs text-slate-300">Bạn có thể tải về, chỉnh sửa và sử dụng miễn phí!</div>
+        </div>
+      </div>
+
+      <!-- Center 3-Step GitHub Pages Quick Guide -->
+      <div class="flex flex-wrap items-center gap-3 text-xs">
+        <span class="font-bold text-purple-300 flex items-center gap-1">⚙️ Hướng dẫn chạy:</span>
+
+        <div class="p-2 rounded-lg bg-slate-900/90 border border-slate-800">
+          <div class="text-[11px] text-sky-400 font-semibold">1. Clone repository</div>
+          <button type="button" data-copy-text="git clone https://github.com/yourname/eduai-studio.git" class="mt-0.5 font-mono text-[11px] text-slate-300 hover:text-white">
+            git clone https://github.com/yourname/eduai-studio.git 📋
+          </button>
+        </div>
+
+        <div class="p-2 rounded-lg bg-slate-900/90 border border-slate-800">
+          <div class="text-[11px] text-sky-400 font-semibold">2. Mở thư mục</div>
+          <button type="button" data-copy-text="cd eduai-studio" class="mt-0.5 font-mono text-[11px] text-slate-300 hover:text-white">
+            cd eduai-studio 📋
+          </button>
+        </div>
+
+        <div data-open-github-guide class="p-2 rounded-lg bg-slate-900/90 border border-sky-500/40 cursor-pointer hover:bg-slate-800">
+          <div class="text-[11px] text-purple-300 font-semibold">☁️ 3. Chạy trên GitHub Pages</div>
+          <div class="mt-0.5 text-[11px] text-sky-400">(đã cấu hình sẵn — Xem chi tiết)</div>
+        </div>
+      </div>
+
+      <!-- Right Slogan Card -->
+      <div class="p-3 rounded-xl bg-gradient-to-r from-slate-900 via-blue-950/80 to-indigo-950/80 border border-sky-400/40 text-xs max-w-xs">
+        <div class="text-slate-200 font-medium">Bắt đầu ngay hôm nay và khám phá tiềm năng của AI!</div>
+        <div class="text-amber-300 font-bold mt-0.5">⭐ EduAI Studio - Vì một tương lai học tập tốt hơn!</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ====================================================================
+       GLOBAL MODALS & TOAST CONTAINER
+       ==================================================================== -->
+  <input id="global-backup-file-input" type="file" accept=".json" class="hidden" />
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm"></div>
+
+  <!-- 1. Modal Thêm / Sửa Câu hỏi Q&A -->
+  <div id="qa-form-modal" class="modal-backdrop hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm items-center justify-center p-4">
+    <div class="glass-card w-full max-w-xl p-5 space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
+        <h3 id="qa-form-modal-title" class="text-base font-bold text-white">Thêm Câu hỏi &amp; Đáp án</h3>
+        <button type="button" id="qa-form-cancel" class="text-slate-400 hover:text-white text-sm">✕ Đóng</button>
+      </div>
+      <form id="qa-form-element" class="space-y-3">
+        <input id="qa-form-id" type="hidden" />
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          <div>
+            <label for="qa-form-subject" class="block text-[11px] text-slate-300 mb-1">Môn học</label>
+            <input id="qa-form-subject" type="text" value="Sinh học" class="input-dark text-xs" />
+          </div>
+          <div>
+            <label for="qa-form-topic" class="block text-[11px] text-slate-300 mb-1">Chủ đề</label>
+            <input id="qa-form-topic" type="text" value="Sinh học 9" class="input-dark text-xs" />
+          </div>
+          <div>
+            <label for="qa-form-chapter" class="block text-[11px] text-slate-300 mb-1">Chương</label>
+            <input id="qa-form-chapter" type="text" value="Chương 1" class="input-dark text-xs" />
+          </div>
+          <div>
+            <label for="qa-form-difficulty" class="block text-[11px] text-slate-300 mb-1">Độ khó</label>
+            <select id="qa-form-difficulty" class="input-dark text-xs">
+              <option value="easy">Dễ</option>
+              <option value="medium" selected>Trung bình</option>
+              <option value="hard">Khó</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label for="qa-form-question" class="block text-xs font-semibold text-white mb-1">Nội dung Câu hỏi *</label>
+          <textarea id="qa-form-question" rows="2" required class="input-dark text-xs"></textarea>
+        </div>
+        <div>
+          <label for="qa-form-answer" class="block text-xs font-semibold text-emerald-300 mb-1">Đáp án chuẩn *</label>
+          <textarea id="qa-form-answer" rows="2" required class="input-dark text-xs"></textarea>
+        </div>
+        <div>
+          <label for="qa-form-explanation" class="block text-xs text-slate-300 mb-1">Giải thích chi tiết (Hiển thị sau khi chấm điểm)</label>
+          <textarea id="qa-form-explanation" rows="2" class="input-dark text-xs"></textarea>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800 space-y-2">
+          <div class="text-xs font-semibold text-sky-300">Các phương án trắc nghiệm (Tùy chọn cho chế độ Quiz):</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <input id="qa-form-opt-a" type="text" placeholder="Phương án A (Mặc định là đáp án đúng)" class="input-dark text-xs" aria-label="Phương án A" />
+            <input id="qa-form-opt-b" type="text" placeholder="Phương án B" class="input-dark text-xs" aria-label="Phương án B" />
+            <input id="qa-form-opt-c" type="text" placeholder="Phương án C" class="input-dark text-xs" aria-label="Phương án C" />
+            <input id="qa-form-opt-d" type="text" placeholder="Phương án D" class="input-dark text-xs" aria-label="Phương án D" />
+          </div>
+          <div class="flex items-center gap-2 pt-1">
+            <label for="qa-form-correct-idx" class="text-xs text-slate-300">Đáp án đúng là:</label>
+            <select id="qa-form-correct-idx" class="input-dark text-xs py-1 w-40">
+              <option value="0">Phương án A</option>
+              <option value="1">Phương án B</option>
+              <option value="2">Phương án C</option>
+              <option value="3">Phương án D</option>
+            </select>
+          </div>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="submit" class="btn-neon-blue px-5 py-2 text-xs">💾 Lưu Câu Hỏi</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 2. Modal Xác nhận Thao tác Quan trọng -->
+  <div id="confirm-modal" class="modal-backdrop hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm items-center justify-center p-4">
+    <div class="glass-card w-full max-w-md p-5 space-y-4">
+      <h3 id="confirm-modal-title" class="text-base font-bold text-white">Xác nhận thao tác</h3>
+      <p id="confirm-modal-message" class="text-xs sm:text-sm text-slate-300 leading-relaxed"></p>
+      <div class="flex justify-end gap-2 pt-2">
+        <button type="button" id="confirm-modal-no" class="btn-secondary-dark px-4 py-2 text-xs">Hủy bỏ</button>
+        <button type="button" id="confirm-modal-yes" class="px-4 py-2 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold">Xác nhận</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Modal Xem trước In A4 & Xuất PDF -->
+  <div id="print-preview-modal" class="modal-backdrop hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm items-center justify-center p-4">
+    <div class="glass-card w-full max-w-4xl p-4 sm:p-5 flex flex-col gap-3 h-[88vh]">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2.5">
+        <h3 id="print-preview-title" class="text-sm sm:text-base font-bold text-white">In / Xuất PDF Chuẩn A4</h3>
+        <div class="flex items-center gap-2">
+          <button type="button" id="btn-trigger-iframe-print" class="btn-neon-blue px-4 py-1.5 text-xs">🖨️ Mở hộp thoại In / Lưu PDF</button>
+          <button type="button" id="btn-download-printable-html" class="btn-secondary-dark px-3 py-1.5 text-xs">⬇ Tải bản in HTML</button>
+          <button type="button" id="btn-close-print-modal" class="btn-secondary-dark px-3 py-1.5 text-xs">✕ Đóng</button>
+        </div>
+      </div>
+      <iframe id="print-preview-iframe" title="Khung xem trước tài liệu A4" class="w-full flex-1 rounded-xl bg-white border border-slate-700"></iframe>
+    </div>
+  </div>
+
+  <!-- 4. Modal Cài đặt Người dùng & Sao lưu Dữ liệu -->
+  <div id="settings-backup-modal" class="modal-backdrop hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm items-center justify-center p-4">
+    <div class="glass-card w-full max-w-lg p-5 space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
+        <h3 class="text-base font-bold text-white">⚙️ Cài đặt Cá nhân &amp; Quản lý Dữ liệu</h3>
+        <button type="button" id="btn-close-settings-modal" class="text-slate-400 hover:text-white text-xs">✕ Đóng</button>
+      </div>
+      <div class="space-y-3">
+        <div>
+          <label for="settings-user-name" class="block text-xs text-slate-300 mb-1">Tên hiển thị trên Bảng điều khiển</label>
+          <div class="flex gap-2">
+            <input id="settings-user-name" type="text" value="Long Hoàng" class="input-dark text-xs" />
+            <button type="button" id="btn-save-user-settings" class="btn-neon-blue px-4 py-1.5 text-xs shrink-0">Lưu tên</button>
+          </div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800 space-y-2">
+          <div class="text-xs font-bold text-sky-300">Sao lưu &amp; Chuyển thiết bị (IndexedDB + localStorage)</div>
+          <p class="text-[11px] text-slate-300">
+            Mọi dữ liệu câu hỏi, tài liệu, lịch sử điểm và dự án video được lưu an toàn trên trình duyệt của bạn. Hãy xuất file JSON định kỳ để lưu trữ hoặc nhập sang máy khác.
+          </p>
+          <div class="flex gap-2 pt-1">
+            <button type="button" data-action-export-backup class="btn-neon-blue px-3 py-2 text-xs flex-1">⬇ Xuất Backup (.JSON)</button>
+            <button type="button" data-action-import-backup class="btn-secondary-dark px-3 py-2 text-xs flex-1">📤 Khôi phục từ File</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. Modal Hướng dẫn Triển khai GitHub Pages -->
+  <div id="github-guide-modal" class="modal-backdrop hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm items-center justify-center p-4">
+    <div class="glass-card w-full max-w-2xl p-5 space-y-4 max-h-[88vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
+        <h3 class="text-base font-bold text-white">🚀 Hướng dẫn Triển khai EduAI Studio lên GitHub Pages</h3>
+        <button type="button" id="btn-close-github-modal" class="text-slate-400 hover:text-white text-xs">✕ Đóng</button>
+      </div>
+      <div class="space-y-3 text-xs text-slate-300 leading-relaxed">
+        <p>Dự án <strong>EduAI Studio</strong> được thiết kế theo kiến trúc <strong>Static-first</strong> với đường dẫn tương đối (<code class="text-sky-300">base: './'</code>) và đính kèm sẵn workflow <code class="text-sky-300">.github/workflows/deploy.yml</code>.</p>
+        <div class="p-3 rounded-xl bg-slate-950 border border-slate-800 font-mono text-[11px] space-y-1 text-sky-300">
+          <div># 1. Giải nén gói mã nguồn dự án và đẩy lên GitHub</div>
+          <div>git init &amp;&amp; git add .</div>
+          <div>git commit -m "Deploy EduAI Studio v1.0.0"</div>
+          <div>git branch -M main</div>
+          <div>git remote add origin https://github.com/yourname/eduai-studio.git</div>
+          <div>git push -u origin main</div>
+        </div>
+        <p><strong>Bước bật GitHub Pages:</strong> Vào mục <strong>Settings → Pages</strong> trên repository GitHub của bạn, tại phần <em>Build and deployment &gt; Source</em>, chọn <strong>GitHub Actions</strong> (hoặc chọn nhánh <code class="text-sky-300">main / root</code>). Website sẽ tự động hoạt động tại <code class="text-emerald-300">https://yourname.github.io/eduai-studio/</code> mà không tốn bất kỳ chi phí máy chủ nào!</p>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./src/js/app.js"></script>
+</body>
+</html>
